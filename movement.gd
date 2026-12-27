@@ -4,6 +4,7 @@ extends Node
 @export var actor : CharacterBody3D
 @export var speed : float = 10.0
 @export var run_multiplier : float = 1.2
+@export var flight_speed : float = 500.0
 
 signal is_moving(value : bool)
 
@@ -16,13 +17,24 @@ func _physics_process(delta):
 	direction.y = 0.0 # Impedisce al movimento orizzontale di far "volare" il player direction = direction.normalized()
 	
 	
+	# rise e lower per piccioni
+	if actor.is_in_group("piccioni_group"):
+		var altitudine : Vector2 = Input.get_vector("lower", "rise", "", "")
+		if altitudine != Vector2.ZERO:
+			actor.velocity.y = altitudine.x * delta * flight_speed
+		else:
+			actor.velocity.y = lerp(actor.velocity.y, 0.0, 0.1)
+	
 	# se non è nulla mi muovo
 	if direction != Vector3.ZERO:
 		
 		# determino se sto scattanto
 		var _speed : float = speed
-		if Input.is_action_pressed("run"):
+		
+		# scatto per umani
+		if Input.is_action_pressed("run") and actor.is_in_group("humans_group"):
 			_speed = speed * run_multiplier
+			
 		actor.velocity.x = direction.x * _speed 
 		actor.velocity.z = direction.z * _speed
 		

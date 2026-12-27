@@ -2,10 +2,14 @@
 
 [ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://human_bullet.gd" id="1_hqvyg"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgl4u"]
+albedo_color = Color(1, 0.44313726, 0, 1)
+
 [sub_resource type="SphereMesh" id="SphereMesh_3cp47"]
+material = SubResource("StandardMaterial3D_tgl4u")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_3cp47"]
-radius = 0.5788022
+radius = 0.25380895
 
 [node name="HumanBullet" type="RigidBody3D" unique_id=1611688368 groups=["human_bullets"]]
 collision_layer = 8
@@ -14,6 +18,7 @@ script = ExtResource("1_hqvyg")
 bullet_speed = 6.0
 
 [node name="BulletShape" type="MeshInstance3D" parent="." unique_id=740614837]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 mesh = SubResource("SphereMesh_3cp47")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=911797942]

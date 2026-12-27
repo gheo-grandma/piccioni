@@ -7,12 +7,13 @@
 [sub_resource type="BoxMesh" id="BoxMesh_m2b3y"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_y85v3"]
-radius = 1.8024812
+radius = 0.73261535
 
 [node name="TestPiccione" type="Node3D" unique_id=2036464961]
 script = ExtResource("1_m2b3y")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=873711607]
+gravity_scale = 0.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1254308231]
 shape = SubResource("BoxShape3D_jt466")

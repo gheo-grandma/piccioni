@@ -11,5 +11,5 @@ func _process(delta : float):
 	if Input.is_action_just_pressed("shoot"):
 		var direction : Vector3 = -my_camera.global_transform.basis.z
 		var bullet = human_bullet.instantiate()
-		bullet.create(direction, my_camera.global_position + Vector3(0, 0, -0.5))
+		bullet.create(direction, my_camera.global_position + direction * 0.5)
 		add_child(bullet)

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://mrysheka8ytd"]
 
+[ext_resource type="Script" uid="uid://cttp6i5qf1sv1" path="res://character.gd" id="1_grpmf"]
 [ext_resource type="PackedScene" uid="uid://cccx6lqnirocd" path="res://movement.tscn" id="1_rew0r"]
 [ext_resource type="PackedScene" uid="uid://p5bh6hll3pre" path="res://mouse_rotation.tscn" id="3_lddkv"]
 [ext_resource type="PackedScene" uid="uid://cua2gi0qhp3m7" path="res://aim.tscn" id="4_cue3b"]
@@ -15,6 +16,9 @@ radius = 0.33691406
 height = 1.2436523
 
 [node name="Piccione" type="CharacterBody3D" unique_id=972718 groups=["piccioni_group"]]
+collision_layer = 5
+collision_mask = 9
+script = ExtResource("1_grpmf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1566078078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35717773, 0)

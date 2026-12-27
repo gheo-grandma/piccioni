@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bx07otg2pj7yr"]
 
+[ext_resource type="Script" uid="uid://cttp6i5qf1sv1" path="res://character.gd" id="1_fi4u2"]
 [ext_resource type="PackedScene" uid="uid://cccx6lqnirocd" path="res://movement.tscn" id="1_tygoa"]
 [ext_resource type="PackedScene" uid="uid://calxw5mw3pywx" path="res://jump.tscn" id="2_s4iro"]
 [ext_resource type="PackedScene" uid="uid://p5bh6hll3pre" path="res://mouse_rotation.tscn" id="3_fi4u2"]
@@ -18,6 +19,8 @@ height = 1.2436523
 [node name="Human" type="CharacterBody3D" unique_id=972718 groups=["humans_group"]]
 collision_layer = 3
 collision_mask = 17
+script = ExtResource("1_fi4u2")
+active_bullet = ExtResource("6_1yp7n")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1566078078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35717773, 0)

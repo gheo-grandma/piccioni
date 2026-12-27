@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b4ofh8vk1iy3b"]
 
 [ext_resource type="PackedScene" uid="uid://dig0uisto40n7" path="res://Piazza_delle_Briciole.blend" id="2_oi3di"]
+[ext_resource type="PackedScene" uid="uid://bx07otg2pj7yr" path="res://human.tscn" id="3_0b4ue"]
 [ext_resource type="PackedScene" uid="uid://vpdahqnenvxl" path="res://test_piccione.tscn" id="3_oi3di"]
-[ext_resource type="PackedScene" uid="uid://mrysheka8ytd" path="res://piccione.tscn" id="4_0b4ue"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_top_color = Color(0.22196236, 0.47414327, 0.64709437, 1)
@@ -24,8 +24,8 @@ size = Vector3(41.541992, 1, 35.626953)
 
 [node name="Level" type="Node3D" unique_id=2022090037]
 
-[node name="Piccione" parent="." unique_id=1469980587 instance=ExtResource("4_0b4ue")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.377832, 3.5178757)
+[node name="Human" parent="." unique_id=972718 instance=ExtResource("3_0b4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7517953, 4.9943743)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1589585512]
 environment = SubResource("Environment_0b4ue")

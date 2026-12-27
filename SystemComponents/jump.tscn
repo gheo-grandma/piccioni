@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://calxw5mw3pywx"]
 
-[ext_resource type="Script" uid="uid://bwopf8ef0hjn8" path="res://jump.gd" id="1_ugqji"]
+[ext_resource type="Script" uid="uid://bwopf8ef0hjn8" path="res://SystemComponents/jump.gd" id="1_ugqji"]
 
 [node name="Jump" type="Node" unique_id=1730908949]
 script = ExtResource("1_ugqji")

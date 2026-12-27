@@ -1,7 +1,6 @@
 extends Node
 
 @export var actor : CharacterBody3D
-@export var human_bullet : PackedScene
 @export var my_camera : Camera3D
 
 func _ready():

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bx07otg2pj7yr"]
+
+[ext_resource type="Script" uid="uid://cttp6i5qf1sv1" path="res://Characters/character.gd" id="1_fi4u2"]
+[ext_resource type="PackedScene" uid="uid://cccx6lqnirocd" path="res://SystemComponents/movement.tscn" id="1_tygoa"]
+[ext_resource type="PackedScene" uid="uid://calxw5mw3pywx" path="res://SystemComponents/jump.tscn" id="2_s4iro"]
+[ext_resource type="PackedScene" uid="uid://p5bh6hll3pre" path="res://SystemComponents/mouse_rotation.tscn" id="3_fi4u2"]
+[ext_resource type="PackedScene" uid="uid://cua2gi0qhp3m7" path="res://Characters/aim.tscn" id="4_fwogh"]
+[ext_resource type="PackedScene" uid="uid://b4644qosqskgc" path="res://SystemComponents/shoot.tscn" id="5_kril3"]
+[ext_resource type="PackedScene" uid="uid://b6yag214nmd4m" path="res://Bullets/human_palla.tscn" id="6_1yp7n"]
+[ext_resource type="PackedScene" uid="uid://dig0uisto40n7" path="res://Levels/Piazza_delle_Briciole.blend" id="7_s4iro"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rqmv5"]
+height = 1.2856445
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cojbr"]
+radius = 0.33691406
+height = 1.2436523
+
+[node name="Human" type="Node3D" unique_id=1964824595]
+
+[node name="Actor" type="CharacterBody3D" parent="." unique_id=972718 groups=["humans_group"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2200696, 0)
+collision_layer = 3
+collision_mask = 17
+script = ExtResource("1_fi4u2")
+active_bullet = ExtResource("6_1yp7n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Actor" unique_id=1566078078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35717773, 0)
+shape = SubResource("CapsuleShape3D_rqmv5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Actor" unique_id=1320036999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37817383, 0)
+mesh = SubResource("CapsuleMesh_cojbr")
+
+[node name="Movement" parent="Actor" unique_id=1970463179 node_paths=PackedStringArray("actor") instance=ExtResource("1_tygoa")]
+actor = NodePath("..")
+
+[node name="Jump" parent="Actor" unique_id=1730908949 node_paths=PackedStringArray("actor") instance=ExtResource("2_s4iro")]
+actor = NodePath("..")
+
+[node name="MouseRotation" parent="Actor" unique_id=1992077599 node_paths=PackedStringArray("my_camera", "actor") instance=ExtResource("3_fi4u2")]
+sensitivity = 12.0
+my_camera = NodePath("../Camera3D")
+actor = NodePath("..")
+
+[node name="Camera3D" type="Camera3D" parent="Actor" unique_id=516521891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05015123, -0.56560886)
+keep_aspect = 0
+fov = 108.2
+
+[node name="Aim" parent="Actor" unique_id=88189644 instance=ExtResource("4_fwogh")]
+
+[node name="Shoot" parent="Actor" unique_id=1538844419 node_paths=PackedStringArray("actor", "my_camera") instance=ExtResource("5_kril3")]
+actor = NodePath("..")
+human_bullet = ExtResource("6_1yp7n")
+my_camera = NodePath("../Camera3D")
+
+[node name="Piazza_delle_Briciole" parent="Actor" unique_id=1304798902 instance=ExtResource("7_s4iro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9944025, -7.5164623)
+visible = false

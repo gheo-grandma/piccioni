@@ -27,6 +27,8 @@ window/stretch/aspect="expand"
 
 humans_group=""
 piccioni_group=""
+human_bullets=""
+piccione_bullets=""
 
 [gui]
 

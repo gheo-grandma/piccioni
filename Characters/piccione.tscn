@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://mrysheka8ytd"]
+
+[ext_resource type="Script" uid="uid://cttp6i5qf1sv1" path="res://Characters/character.gd" id="1_grpmf"]
+[ext_resource type="PackedScene" uid="uid://cccx6lqnirocd" path="res://SystemComponents/movement.tscn" id="1_rew0r"]
+[ext_resource type="PackedScene" uid="uid://p5bh6hll3pre" path="res://SystemComponents/mouse_rotation.tscn" id="3_lddkv"]
+[ext_resource type="PackedScene" uid="uid://cua2gi0qhp3m7" path="res://Characters/aim.tscn" id="4_cue3b"]
+[ext_resource type="PackedScene" uid="uid://b4644qosqskgc" path="res://SystemComponents/shoot.tscn" id="5_m0ipg"]
+[ext_resource type="PackedScene" uid="uid://dviu5s7fhta5j" path="res://Bullets/schitto_base.tscn" id="6_wgi5j"]
+[ext_resource type="PackedScene" uid="uid://dig0uisto40n7" path="res://Levels/Piazza_delle_Briciole.blend" id="7_v2xl5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rqmv5"]
+height = 1.2856445
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cojbr"]
+radius = 0.33691406
+height = 1.2436523
+
+[node name="Piccione" type="Node3D" unique_id=474218307]
+
+[node name="Actor" type="CharacterBody3D" parent="." unique_id=972718 groups=["piccioni_group"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3472269, 0)
+collision_layer = 5
+collision_mask = 9
+script = ExtResource("1_grpmf")
+active_bullet = ExtResource("6_wgi5j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Actor" unique_id=1566078078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35717773, 0)
+shape = SubResource("CapsuleShape3D_rqmv5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Actor" unique_id=1320036999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.37817383, 0)
+mesh = SubResource("CapsuleMesh_cojbr")
+
+[node name="Movement" parent="Actor" unique_id=1970463179 node_paths=PackedStringArray("actor") instance=ExtResource("1_rew0r")]
+actor = NodePath("..")
+
+[node name="MouseRotation" parent="Actor" unique_id=1992077599 node_paths=PackedStringArray("my_camera", "actor") instance=ExtResource("3_lddkv")]
+sensitivity = 12.0
+my_camera = NodePath("../Camera3D")
+actor = NodePath("..")
+
+[node name="Camera3D" type="Camera3D" parent="Actor" unique_id=516521891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05015123, -0.56560886)
+keep_aspect = 0
+fov = 108.2
+
+[node name="Aim" parent="Actor" unique_id=88189644 instance=ExtResource("4_cue3b")]
+
+[node name="Shoot" parent="Actor" unique_id=1538844419 node_paths=PackedStringArray("actor", "my_camera") instance=ExtResource("5_m0ipg")]
+actor = NodePath("..")
+my_camera = NodePath("../Camera3D")
+
+[node name="Piazza_delle_Briciole" parent="Actor" unique_id=1304798902 instance=ExtResource("7_v2xl5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9944025, -7.5164623)
+visible = false

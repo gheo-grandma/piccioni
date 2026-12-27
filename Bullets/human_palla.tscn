@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6yag214nmd4m"]
 
-[ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://human_bullet.gd" id="1_hqvyg"]
+[ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://Bullets/human_palla.gd" id="1_8li45"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgl4u"]
 albedo_color = Color(1, 0.44313726, 0, 1)
@@ -11,10 +11,10 @@ material = SubResource("StandardMaterial3D_tgl4u")
 [sub_resource type="SphereShape3D" id="SphereShape3D_3cp47"]
 radius = 0.25380895
 
-[node name="HumanBullet" type="RigidBody3D" unique_id=1611688368 groups=["human_bullets"]]
+[node name="HumanPalla" type="RigidBody3D" unique_id=1611688368 groups=["human_bullets"]]
 collision_layer = 8
 collision_mask = 4
-script = ExtResource("1_hqvyg")
+script = ExtResource("1_8li45")
 bullet_speed = 6.0
 
 [node name="BulletShape" type="MeshInstance3D" parent="." unique_id=740614837]
@@ -25,5 +25,5 @@ mesh = SubResource("SphereMesh_3cp47")
 shape = SubResource("SphereShape3D_3cp47")
 
 [node name="AutoDestroy" type="Timer" parent="." unique_id=440366504]
-wait_time = 4.0
+wait_time = 3.0
 autostart = true

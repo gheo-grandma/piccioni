@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dig0uisto40n7"
-path="res://.godot/imported/Piazza_delle_Briciole.blend-4ac827796b97d5865558d214a474d617.scn"
+path="res://.godot/imported/Piazza_delle_Briciole.blend-897f444a1cad8fcf68ba3e7bce323bb4.scn"
 
 [deps]
 
-source_file="res://Piazza_delle_Briciole.blend"
-dest_files=["res://.godot/imported/Piazza_delle_Briciole.blend-4ac827796b97d5865558d214a474d617.scn"]
+source_file="res://Levels/Piazza_delle_Briciole.blend"
+dest_files=["res://.godot/imported/Piazza_delle_Briciole.blend-897f444a1cad8fcf68ba3e7bce323bb4.scn"]
 
 [params]
 

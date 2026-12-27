@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://p5bh6hll3pre"]
+
+[ext_resource type="Script" uid="uid://dtk6dailhng0f" path="res://mouse_rotation.gd" id="1_k1yl1"]
+
+[node name="MouseRotation" type="Node" unique_id=1992077599]
+script = ExtResource("1_k1yl1")

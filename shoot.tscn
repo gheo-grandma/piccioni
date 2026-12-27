@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b4644qosqskgc"]
+
+[ext_resource type="Script" uid="uid://cqwdjju0ofvti" path="res://shoot.gd" id="1_ttj7r"]
+
+[node name="Shoot" type="Node" unique_id=1538844419]
+script = ExtResource("1_ttj7r")

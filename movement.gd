@@ -16,7 +16,6 @@ func _physics_process(delta):
 	direction.y = 0.0 # Impedisce al movimento orizzontale di far "volare" il player direction = direction.normalized()
 	
 	
-	print("DIRECTION: " + str(direction))
 	# se non è nulla mi muovo
 	if direction != Vector3.ZERO:
 		

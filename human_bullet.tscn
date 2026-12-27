@@ -7,9 +7,9 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_3cp47"]
 radius = 0.5788022
 
-[node name="HumanBullet" type="RigidBody3D" unique_id=1611688368]
+[node name="HumanBullet" type="RigidBody3D" unique_id=1611688368 groups=["human_bullets"]]
 collision_layer = 8
-collision_mask = 5
+collision_mask = 4
 script = ExtResource("1_hqvyg")
 bullet_speed = 6.0
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bx07otg2pj7yr" path="res://character.tscn" id="1_vonw3"]
 [ext_resource type="PackedScene" uid="uid://dig0uisto40n7" path="res://Piazza_delle_Briciole.blend" id="2_oi3di"]
+[ext_resource type="PackedScene" uid="uid://vpdahqnenvxl" path="res://test_piccione.tscn" id="3_oi3di"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_top_color = Color(0.22196236, 0.47414327, 0.64709437, 1)
@@ -35,3 +36,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2567034, 2.8167515, 4.79527
 shape = SubResource("BoxShape3D_vonw3")
 
 [node name="Piazza_delle_Briciole" parent="StaticBody3D" unique_id=1304798902 instance=ExtResource("2_oi3di")]
+
+[node name="TestPiccione" parent="." unique_id=2036464961 instance=ExtResource("3_oi3di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.672503, 6.1025124, 0)
+
+[node name="TestPiccione2" parent="." unique_id=2030752603 instance=ExtResource("3_oi3di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1397309, 6.1025124, 0)
+
+[node name="TestPiccione3" parent="." unique_id=1708303632 instance=ExtResource("3_oi3di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5896144, 6.1025124, 0)
+
+[node name="TestPiccione4" parent="." unique_id=1586174189 instance=ExtResource("3_oi3di")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.510893, 6.1025124, 0)

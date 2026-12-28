@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c8k73fq6basgy"]
+
+[ext_resource type="Script" uid="uid://cs50fk3q1gsi0" path="res://Characters/shot_marker.gd" id="1_kr34x"]
+[ext_resource type="Texture2D" uid="uid://ckcolqd82ssxl" path="res://texture/shot_mark.png" id="2_ighg6"]
+[ext_resource type="PackedScene" uid="uid://b6ei7djk8c7tj" path="res://Bullets/Pickup/oscillatore.tscn" id="3_poc7d"]
+
+[node name="MarkShot" type="Node3D" unique_id=181241772]
+script = ExtResource("1_kr34x")
+
+[node name="ShotMarker" type="Sprite3D" parent="." unique_id=490016874]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.963748, 0)
+texture = ExtResource("2_ighg6")
+
+[node name="Oscillatore" parent="." unique_id=928665374 node_paths=PackedStringArray("actor") instance=ExtResource("3_poc7d")]
+actor = NodePath("..")
+amplitude = 0.1

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://et250u5cakg3" path="res://SystemComponents/time_left.tscn" id="8_ecu0b"]
 [ext_resource type="PackedScene" uid="uid://vvneabnfb6de" path="res://SystemComponents/player_input.tscn" id="10_vx8ih"]
 [ext_resource type="PackedScene" uid="uid://bqv1cb7cxwj4e" path="res://SystemComponents/empty_input.tscn" id="11_eabcg"]
+[ext_resource type="PackedScene" uid="uid://b7hycpeo0i57w" path="res://human_spawn_point.tscn" id="13_dvejp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_top_color = Color(0.22196236, 0.47414327, 0.64709437, 1)
@@ -91,18 +92,34 @@ input_cmd = NodePath("../../EmptyInput")
 
 [node name="Umani" type="Node" parent="." unique_id=1499929838]
 
-[node name="Human" parent="Umani" unique_id=2088459178 node_paths=PackedStringArray("input_cmd") instance=ExtResource("1_uhyyw")]
+[node name="Human" parent="Umani" unique_id=2088459178 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("1_uhyyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6)
+spawn_points = [NodePath("../../HumanSpawnPoint"), NodePath("../../HumanSpawnPoint2"), NodePath("../../HumanSpawnPoint3"), NodePath("../../HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
-[node name="Human2" parent="Umani" unique_id=245281538 node_paths=PackedStringArray("input_cmd") instance=ExtResource("1_uhyyw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, 8)
+[node name="Human2" parent="Umani" unique_id=1456155933 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3, 9)
+spawn_points = [NodePath("../../HumanSpawnPoint"), NodePath("../../HumanSpawnPoint2"), NodePath("../../HumanSpawnPoint3"), NodePath("../../HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
-[node name="Human3" parent="Umani" unique_id=1955536008 node_paths=PackedStringArray("input_cmd") instance=ExtResource("1_uhyyw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 5)
+[node name="Human3" parent="Umani" unique_id=1086761425 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3, 4)
+spawn_points = [NodePath("../../HumanSpawnPoint"), NodePath("../../HumanSpawnPoint2"), NodePath("../../HumanSpawnPoint3"), NodePath("../../HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
-[node name="Human4" parent="Umani" unique_id=1866631922 node_paths=PackedStringArray("input_cmd") instance=ExtResource("1_uhyyw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, 4)
+[node name="Human4" parent="Umani" unique_id=1347933937 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 1)
+spawn_points = [NodePath("../../HumanSpawnPoint"), NodePath("../../HumanSpawnPoint2"), NodePath("../../HumanSpawnPoint3"), NodePath("../../HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
+
+[node name="HumanSpawnPoint" parent="." unique_id=1934249420 instance=ExtResource("13_dvejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10)
+
+[node name="HumanSpawnPoint2" parent="." unique_id=920468192 instance=ExtResource("13_dvejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 7)
+
+[node name="HumanSpawnPoint3" parent="." unique_id=975280053 instance=ExtResource("13_dvejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 7)
+
+[node name="HumanSpawnPoint4" parent="." unique_id=233421254 instance=ExtResource("13_dvejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 9)

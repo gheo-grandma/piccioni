@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dldmofvjvyrdk"]
+
+[ext_resource type="Script" uid="uid://c5dddaau3pd8" path="res://respawn.gd" id="1_dsqut"]
+
+[node name="Respawn" type="Timer" unique_id=585439076]
+one_shot = true
+script = ExtResource("1_dsqut")
+
+[connection signal="timeout" from="." to="." method="_on_timeout"]

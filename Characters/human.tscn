@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://c8nkp1x20y08" path="res://Bullets/Pickup/weapon_manager.tscn" id="8_dvt0r"]
 [ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://SystemComponents/HurtBox/hurt_box.tscn" id="8_gdyyf"]
 [ext_resource type="Resource" uid="uid://cqh2wqmcgx7wx" path="res://Bullets/Humans/Palla/human_palla_bullet.tres" id="9_c5uet"]
+[ext_resource type="PackedScene" uid="uid://dldmofvjvyrdk" path="res://respawn.tscn" id="10_dvt0r"]
+[ext_resource type="PackedScene" uid="uid://c8k73fq6basgy" path="res://Characters/shot_marker.tscn" id="11_c5uet"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rqmv5"]
 height = 1.2856445
@@ -21,11 +23,12 @@ material = SubResource("StandardMaterial3D_ahwbt")
 radius = 0.33691406
 height = 1.2436523
 
-[node name="Human" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "shoot", "weapon_manager", "movement", "mouse_rot", "jump") groups=["humans_group"]]
+[node name="Human" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "spawn_timer", "shoot", "weapon_manager", "movement", "mouse_rot", "jump") groups=["humans_group"]]
 collision_layer = 3
 collision_mask = 17
 script = ExtResource("1_fi4u2")
 hurtbox = NodePath("HurtBox")
+spawn_timer = NodePath("Respawn")
 active_bullet = ExtResource("6_1yp7n")
 shoot = NodePath("Shoot")
 weapon_manager = NodePath("WeaponManager")
@@ -66,4 +69,10 @@ current_weapon = ExtResource("9_c5uet")
 
 [node name="HurtBox" parent="." unique_id=1165844228 node_paths=PackedStringArray("actor") instance=ExtResource("8_gdyyf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38111782, 0)
+actor = NodePath("..")
+
+[node name="Respawn" parent="." unique_id=585439076 node_paths=PackedStringArray("actor") instance=ExtResource("10_dvt0r")]
+actor = NodePath("..")
+
+[node name="ShotMarker" parent="." unique_id=490016874 node_paths=PackedStringArray("actor") instance=ExtResource("11_c5uet")]
 actor = NodePath("..")

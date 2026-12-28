@@ -1,6 +1,9 @@
 extends CharacterBody3D
 
+@export_group("General")
 @export var hurtbox : HurtBox
+@export var spawn_timer : Timer
+@export var spawn_points : Array[Marker3D] = []
 
 @export_group("Weapon Management")
 @export var active_bullet : PackedScene
@@ -70,6 +73,7 @@ func _physics_process(_delta):
 
 func _hit_me():
 	is_shot = true
+	spawn_timer.start()
 	#queue_free()
 
 	

@@ -4,6 +4,7 @@ class_name PickupBullet
 @export var pickup_data : PickupStats
 var my_group : String
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	collision_layer = pickup_data.pickup_layer

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://o5ftmcfdilai" path="res://Bullets/Pickup/pickup_bullet.gd" id="1_78842"]
 [ext_resource type="Resource" uid="uid://1f7w6tekanka" path="res://Bullets/Pickup/Humans/pick_palla.tres" id="2_t2xht"]
+[ext_resource type="PackedScene" uid="uid://b6ei7djk8c7tj" path="res://Bullets/Pickup/oscillatore.tscn" id="3_t2xht"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xxyyu"]
 radius = 1.0
@@ -12,5 +13,10 @@ pickup_data = ExtResource("2_t2xht")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=857543877]
 shape = SubResource("SphereShape3D_xxyyu")
+
+[node name="Oscillatore" parent="." unique_id=928665374 node_paths=PackedStringArray("actor") instance=ExtResource("3_t2xht")]
+actor = NodePath("..")
+amplitude = 0.4
+speed = 0.005
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

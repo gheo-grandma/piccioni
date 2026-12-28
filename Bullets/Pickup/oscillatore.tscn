@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b6ei7djk8c7tj"]
+
+[ext_resource type="Script" uid="uid://ffefeaeiy6ut" path="res://Bullets/Pickup/oscillatore.gd" id="1_ulopi"]
+
+[node name="Oscillatore" type="Node3D" unique_id=928665374]
+script = ExtResource("1_ulopi")

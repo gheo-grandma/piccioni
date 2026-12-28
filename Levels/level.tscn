@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c37l7atnmfals" path="res://Bullets/Pickup/Humans/pickup_palla.tscn" id="5_t80w2"]
 [ext_resource type="PackedScene" uid="uid://ckmo5i3ssiqqe" path="res://Bullets/Pickup/Humans/pickup_sasso.tscn" id="6_8a2b0"]
 [ext_resource type="PackedScene" uid="uid://bo355gyewoayg" path="res://Bullets/Pickup/Piccioni/pickup_schitto.tscn" id="7_8a2b0"]
-[ext_resource type="PackedScene" uid="uid://et250u5cakg3" path="res://Bullets/Pickup/time_left.tscn" id="8_ecu0b"]
+[ext_resource type="PackedScene" uid="uid://et250u5cakg3" path="res://SystemComponents/time_left.tscn" id="8_ecu0b"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_top_color = Color(0.22196236, 0.47414327, 0.64709437, 1)

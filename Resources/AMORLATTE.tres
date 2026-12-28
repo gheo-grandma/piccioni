@@ -4,5 +4,5 @@
 
 [resource]
 default_font = ExtResource("1_smv60")
-default_font_size = 54
+default_font_size = 48
 /colors/black = Color(0, 0, 0, 1)

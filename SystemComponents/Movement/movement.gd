@@ -12,6 +12,7 @@ extends Node
 signal is_moving(value : bool)
 
 func _physics_process(_delta):
+	return
 	# prendo la direzione dal controller
 	var input_dir = Input.get_vector("a", "d", "w", "s")
 	
@@ -46,3 +47,16 @@ func _physics_process(_delta):
 		is_moving.emit(false)
 	#actor.move_and_slide()
 	
+
+func apply_move(input_dir: Vector2, running: bool):
+	# uso l'input dell'actor command
+	var direction = (actor.global_transform.basis * Vector3(input_dir.x, 0, input_dir.y))
+	var current_speed = speed
+	
+	# se l'actor command mi dice che sto correndo, corro
+	if running and actor.is_in_group("humans_group"):
+		current_speed *= run_multiplier
+	
+	# imposto la velocity dell'actor
+	actor.velocity.x = direction.x * current_speed
+	actor.velocity.z = direction.z * current_speed

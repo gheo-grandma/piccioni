@@ -12,6 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 22
 size_flags_vertical = 22
+mouse_filter = 2
 script = ExtResource("1_oq13j")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1548560948]

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://SystemComponents/HurtBox/hurt_box.tscn" id="8_gdyyf"]
 [ext_resource type="Resource" uid="uid://cqh2wqmcgx7wx" path="res://Bullets/Humans/Palla/human_palla_bullet.tres" id="9_c5uet"]
 [ext_resource type="PackedScene" uid="uid://63w88x1wm4hb" path="res://SystemComponents/AmmoCount/ammo_count.tscn" id="9_kw5re"]
+[ext_resource type="PackedScene" uid="uid://vvneabnfb6de" path="res://Bullets/Pickup/player_input.tscn" id="12_k2pvf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rqmv5"]
 height = 1.2856445
@@ -19,15 +20,19 @@ height = 1.2856445
 radius = 0.33691406
 height = 1.2436523
 
-[node name="Human" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "ammo_count", "shoot", "weapon_manager") groups=["humans_group"]]
+[node name="Human" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "ammo_count", "shoot", "weapon_manager", "input_cmd", "movement", "mouse_rot", "jump") groups=["humans_group"]]
 collision_layer = 3
 collision_mask = 17
 script = ExtResource("1_fi4u2")
-active_bullet = ExtResource("6_1yp7n")
 hurtbox = NodePath("HurtBox")
+active_bullet = ExtResource("6_1yp7n")
 ammo_count = NodePath("AmmoCount")
 shoot = NodePath("Shoot")
 weapon_manager = NodePath("WeaponManager")
+input_cmd = NodePath("PlayerInput")
+movement = NodePath("Movement")
+mouse_rot = NodePath("MouseRotation")
+jump = NodePath("Jump")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1566078078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35717773, 0)
@@ -67,3 +72,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38111782, 0)
 actor = NodePath("..")
 
 [node name="AmmoCount" parent="." unique_id=1968557536 instance=ExtResource("9_kw5re")]
+
+[node name="PlayerInput" parent="." unique_id=1104294780 instance=ExtResource("12_k2pvf")]

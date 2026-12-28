@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bodoje5vxbtk6" path="res://SystemComponents/AmmoCount/ammo_count.gd" id="1_rxt42"]
 [ext_resource type="Theme" uid="uid://0hs8wcxrg3hr" path="res://Resources/AMORLATTE.tres" id="2_64m1m"]
+[ext_resource type="Texture2D" uid="uid://dnt2en7ycpksb" path="res://texture/water_splash.png" id="2_l4hl7"]
 
 [node name="AmmoCount" type="Control" unique_id=1968557536]
 layout_mode = 3
@@ -10,7 +11,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_rxt42")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=153426938]
+position = Vector2(1103.0001, 713)
+scale = Vector2(0.3408203, 0.3408203)
+texture = ExtResource("2_l4hl7")
 
 [node name="Count" type="Label" parent="." unique_id=706462806]
 layout_mode = 1
@@ -19,13 +26,15 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -250.0
+offset_left = -254.0
 offset_top = -107.0
-offset_right = -46.0
-offset_bottom = -34.0
+offset_right = -73.0
+offset_bottom = -42.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("2_64m1m")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
 text = "Prova"
+horizontal_alignment = 1
+vertical_alignment = 1

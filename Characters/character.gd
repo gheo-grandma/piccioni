@@ -1,10 +1,19 @@
 extends CharacterBody3D
 
-@export var active_bullet : PackedScene
 @export var hurtbox : HurtBox
+
+@export_group("Weapon Management")
+@export var active_bullet : PackedScene
 @export var ammo_count : AmmoCount
 @export var shoot : ShootComponent
 @export var weapon_manager : WeaponManager
+
+@export_group("Input Management")
+@export var input_cmd : InputSource
+@export var movement : MoveComponent
+@export var mouse_rot : MouseRotation
+@export var jump : JumpComponent
+@export var flight : FlightComponent
 
 var can_shoot : bool = true
 
@@ -17,6 +26,23 @@ func _ready():
 
 
 func _physics_process(_delta):
+	var comand = input_cmd.read_commands()
+	if movement:
+		movement.apply_move(comand.move_dir, comand.run_held)
+		
+	if jump:
+		jump.apply_jump(comand.jump_pressed)
+		
+	if flight:
+		flight.apply_flight(comand.flight_axis)
+		
+	if shoot:
+		if comand.shoot_pressed:
+			shoot.apply_shoot()
+		
+	if mouse_rot:
+		mouse_rot.apply_look(comand.look_delta)
+		
 	move_and_slide()
 
 

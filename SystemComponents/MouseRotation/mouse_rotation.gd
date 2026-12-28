@@ -28,6 +28,7 @@ func _process(_delta):
 				Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _input(event):
+	return
 	if event is InputEventMouseMotion:
 		#my_camera.rotate(Vector3.UP, event.relative.x * sensitivity / 10000 * -1)
 		#my_camera.rotate_object_local(Vector3.RIGHT, event.relative.y * sensitivity / 10000)
@@ -38,3 +39,12 @@ func _input(event):
 		# assegno la stessa rotazione anche al player o character body 3d che lo comanda
 		if actor != null:
 			actor.rotate_y(-event.relative.x * sensitivity / 10000)
+			
+func apply_look(mouse_delta : Vector2):
+	#if mouse_delta != Vector2.ZERO:
+		#print("MOUSE LOOK! %s" % [mouse_delta])
+	if my_camera:
+		my_camera.rotate_x(-mouse_delta.y * sensitivity / 10000)
+	if actor:
+		actor.rotate_y(-mouse_delta.x * sensitivity / 10000)
+	

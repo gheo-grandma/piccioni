@@ -20,7 +20,7 @@ func reload_ammo(_weapon : BulletsData):
 	changed_count.emit(ammo_count, max_count)
 
 ## Dice se posso sparare e aggiorna il conteggio
-func can_shoot():
+func can_shoot() -> bool:
 	if ammo_count > 0:
 		ammo_count -= 1
 		changed_count.emit(ammo_count, max_count)

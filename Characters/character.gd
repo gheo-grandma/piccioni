@@ -3,6 +3,7 @@ extends CharacterBody3D
 @export_group("General")
 @export var hurtbox : HurtBox
 @export var spawn_timer : Timer
+@export var capture_timer : Timer
 @export var spawn_points : Array[Marker3D] = []
 
 @export_group("Weapon Management")
@@ -24,8 +25,15 @@ var can_shoot : bool = true
 var is_shot : bool = false
 var initial_bullet : PackedScene
 var initial_weapon : BulletsData
+
+# per piccione!!
 var closest_for_picchiata : Vector3  = Vector3.ZERO # per piccioni
 var is_picchiata_active : bool = false
+var can_be_caught : bool = false
+
+# per umano!
+var can_catch : bool = false
+var caught_piccione : CharacterBody3D = null
 
 func _ready():
 	hurtbox.was_hit.connect(_hit_me)
@@ -50,7 +58,7 @@ func _init_character():
 		ammo_count.update_count(weapon_manager.ammo_count, weapon_manager.max_count)
 	
 	is_shot = false
-	# riposiziono ad un marker casuale per lo spawn qui sotto, ma non ho ancora il codice
+	can_be_caught = false
 
 func _physics_process(_delta):
 	if input_cmd:
@@ -84,16 +92,57 @@ func _physics_process(_delta):
 		if mouse_rot and not is_picchiata_active:
 			mouse_rot.apply_look(comand.look_delta)
 			
+		if caught_piccione and comand.can_catch:
+			caught_piccione.can_be_caught = false
+			caught_piccione.capture_timer.stop()
+			caught_piccione.spawn_timer.start()
+			can_catch = false
+			caught_piccione = null
+			GlobalEvents.scored_point.emit(1, 0)
+			
 		move_and_slide()
 
 
 func _hit_me():
 	is_shot = true
 	is_picchiata_active = false
-	spawn_timer.start()
+	
+	# se ho un capture timer lo faccio partire, sennò faccio partire direttamente il respawn
+	if capture_timer:
+		capture_timer.start()
+		can_be_caught = true
+	else:
+		spawn_timer.start()
 
 	
 func _picked_up_weapon(_weapon_data : PickupStats):
 	active_bullet = _weapon_data.bullet_scene
 	weapon_manager.reload_ammo(_weapon_data.bullet_type)
 	
+
+
+func _on_capture_timeout():
+	# Se il capture time è passato e nessuno ha reclamato il piccione, lo rilascio
+	capture_timer.stop()
+	is_shot = false
+	can_be_caught = false
+
+## l'umano può catturare il piccione
+func _on_capture_area_body_entered(body):
+	## skippo se non sono un catturabile/piccione
+	if not capture_timer:
+		return
+		
+	if body.is_in_group("humans_group"):
+		body.can_catch = true
+		body.caught_piccione = self
+
+
+func _on_capture_area_body_exited(body):
+	## skippo se non sono un catturabile/piccione
+	if not capture_timer:
+		return
+		
+	if body.is_in_group("humans_group"):
+		body.can_catch = false
+		body.caught_piccione = null

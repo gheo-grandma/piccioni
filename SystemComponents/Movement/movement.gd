@@ -5,9 +5,9 @@ extends Node
 @export var actor : CharacterBody3D
 
 ### Movement variables
-@export var speed : float = 10.0
+@export var speed : float = 8.0
 @export var run_multiplier : float = 1.2
-@export var flight_speed : float = 500.0
+@export var flight_speed : float = 400.0
 
 signal is_moving(value : bool)
 

@@ -1,7 +1,7 @@
 extends Node
 class_name Global
 
-signal scored_point
+signal scored_point(humans : int, piccioni : int)
 signal update_scores
 signal game_stopped
 

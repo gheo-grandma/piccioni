@@ -14,8 +14,20 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_rxt42")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=153426938]
-position = Vector2(1095, 642)
+[node name="Control" type="Control" parent="." unique_id=438505463]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -315.0
+offset_top = -211.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=153426938]
+position = Vector2(124, 125)
 scale = Vector2(0.3408203, 0.3408203)
 texture = ExtResource("2_l4hl7")
 

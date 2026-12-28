@@ -25,12 +25,16 @@ material = SubResource("StandardMaterial3D_k2pvf")
 radius = 0.33691406
 height = 1.2436523
 
-[node name="Piccione" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "spawn_timer", "shoot", "weapon_manager", "movement", "mouse_rot", "flight", "picchiata") groups=["piccioni_group"]]
+[sub_resource type="SphereShape3D" id="SphereShape3D_ahwbt"]
+radius = 1.3398234
+
+[node name="Piccione" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "spawn_timer", "capture_timer", "shoot", "weapon_manager", "movement", "mouse_rot", "flight", "picchiata") groups=["piccioni_group"]]
 collision_layer = 5
 collision_mask = 9
 script = ExtResource("1_grpmf")
 hurtbox = NodePath("HurtBox")
 spawn_timer = NodePath("Respawn")
+capture_timer = NodePath("Capture")
 active_bullet = ExtResource("6_wgi5j")
 shoot = NodePath("Shoot")
 weapon_manager = NodePath("WeaponManager")
@@ -83,3 +87,16 @@ actor = NodePath("..")
 
 [node name="Picchiata" parent="." unique_id=919049149 node_paths=PackedStringArray("actor") instance=ExtResource("13_ahwbt")]
 actor = NodePath("..")
+
+[node name="Capture" type="Timer" parent="." unique_id=1968678383]
+wait_time = 3.0
+one_shot = true
+
+[node name="CaptureArea" type="Area3D" parent="." unique_id=51674775]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CaptureArea" unique_id=510898929]
+shape = SubResource("SphereShape3D_ahwbt")
+
+[connection signal="timeout" from="Capture" to="." method="_on_capture_timeout"]
+[connection signal="body_entered" from="CaptureArea" to="." method="_on_capture_area_body_entered"]
+[connection signal="body_exited" from="CaptureArea" to="." method="_on_capture_area_body_exited"]

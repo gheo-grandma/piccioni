@@ -4,3 +4,4 @@
 
 [node name="MouseRotation" type="Node" unique_id=1992077599]
 script = ExtResource("1_k1yl1")
+sensitivity = 14.0

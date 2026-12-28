@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c37l7atnmfals"]
+
+[ext_resource type="PackedScene" uid="uid://c5bk7euq35u8g" path="res://Bullets/Pickup/pickup_bullet.tscn" id="1_xfdc7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mhxhg"]
+
+[node name="PickupPalla" type="Node3D" unique_id=1089536046]
+
+[node name="PickupPalla" parent="." unique_id=456857197 instance=ExtResource("1_xfdc7")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PickupPalla" unique_id=1647961504]
+mesh = SubResource("BoxMesh_mhxhg")

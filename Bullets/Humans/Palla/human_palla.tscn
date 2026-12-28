@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6yag214nmd4m"]
 
 [ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://Bullets/bullet_shared.gd" id="1_et6o8"]
-[ext_resource type="Resource" uid="uid://cqh2wqmcgx7wx" path="res://Bullets/Palla/human_palla_bullet.tres" id="2_gxv3i"]
+[ext_resource type="Resource" uid="uid://cqh2wqmcgx7wx" path="res://Bullets/Humans/Palla/human_palla_bullet.tres" id="2_gxv3i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgl4u"]
 albedo_color = Color(1, 0.44313726, 0, 1)

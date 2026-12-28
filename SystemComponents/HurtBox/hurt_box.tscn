@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6j0am6d2n32e"]
 
-[ext_resource type="Script" uid="uid://bjamn23vb33x7" path="res://Bullets/Schitto/hurt_box.gd" id="1_8tq7d"]
+[ext_resource type="Script" uid="uid://bjamn23vb33x7" path="res://SystemComponents/HurtBox/hurt_box.gd" id="1_8tq7d"]
 [ext_resource type="Resource" uid="uid://dt7bu3g45y2me" path="res://Resources/Human_hurtbox.tres" id="2_surad"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_l28nw"]

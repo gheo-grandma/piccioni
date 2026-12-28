@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bx07otg2pj7yr"]
 
 [ext_resource type="Script" uid="uid://cttp6i5qf1sv1" path="res://Characters/character.gd" id="1_fi4u2"]
-[ext_resource type="PackedScene" uid="uid://cccx6lqnirocd" path="res://SystemComponents/movement.tscn" id="1_tygoa"]
-[ext_resource type="PackedScene" uid="uid://calxw5mw3pywx" path="res://SystemComponents/jump.tscn" id="2_s4iro"]
-[ext_resource type="PackedScene" uid="uid://p5bh6hll3pre" path="res://SystemComponents/mouse_rotation.tscn" id="3_fi4u2"]
+[ext_resource type="PackedScene" uid="uid://cccx6lqnirocd" path="res://SystemComponents/Movement/movement.tscn" id="1_tygoa"]
+[ext_resource type="PackedScene" uid="uid://calxw5mw3pywx" path="res://SystemComponents/Jump/jump.tscn" id="2_s4iro"]
+[ext_resource type="PackedScene" uid="uid://p5bh6hll3pre" path="res://SystemComponents/MouseRotation/mouse_rotation.tscn" id="3_fi4u2"]
 [ext_resource type="PackedScene" uid="uid://cua2gi0qhp3m7" path="res://Characters/aim.tscn" id="4_fwogh"]
-[ext_resource type="PackedScene" uid="uid://b4644qosqskgc" path="res://SystemComponents/shoot.tscn" id="5_kril3"]
-[ext_resource type="PackedScene" uid="uid://b6yag214nmd4m" path="res://Bullets/Palla/human_palla.tscn" id="6_1yp7n"]
-[ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://Bullets/Schitto/hurt_box.tscn" id="8_gdyyf"]
-[ext_resource type="PackedScene" uid="uid://63w88x1wm4hb" path="res://Resources/ammo_count.tscn" id="9_kw5re"]
+[ext_resource type="PackedScene" uid="uid://b4644qosqskgc" path="res://SystemComponents/Shoot/shoot.tscn" id="5_kril3"]
+[ext_resource type="PackedScene" uid="uid://b6yag214nmd4m" path="res://Bullets/Humans/Palla/human_palla.tscn" id="6_1yp7n"]
+[ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://SystemComponents/HurtBox/hurt_box.tscn" id="8_gdyyf"]
+[ext_resource type="PackedScene" uid="uid://63w88x1wm4hb" path="res://SystemComponents/AmmoCount/ammo_count.tscn" id="9_kw5re"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rqmv5"]
 height = 1.2856445

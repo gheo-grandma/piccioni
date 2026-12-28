@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cccx6lqnirocd"]
 
-[ext_resource type="Script" uid="uid://fwv52lrt8ltq" path="res://SystemComponents/movement.gd" id="1_rqmv5"]
+[ext_resource type="Script" uid="uid://fwv52lrt8ltq" path="res://SystemComponents/Movement/movement.gd" id="1_rqmv5"]
 
 [node name="Movement" type="Node" unique_id=1970463179]
 script = ExtResource("1_rqmv5")

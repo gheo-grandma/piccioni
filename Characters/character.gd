@@ -26,3 +26,7 @@ func _cant_shoot():
 	
 func _can_shoot():
 	can_shoot = true
+
+
+func _picked_up_bullet(_ammo_count : int):
+	ammo_count._reset_ammo_count(_ammo_count)

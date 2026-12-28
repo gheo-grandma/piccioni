@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://u3wfqo28dy5i"]
 
-[ext_resource type="Script" uid="uid://51fdqduuhdaf" path="res://test_piccione.gd" id="1_mi42k"]
-[ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://Bullets/Schitto/hurt_box.tscn" id="2_hjxg3"]
+[ext_resource type="Script" uid="uid://51fdqduuhdaf" path="res://Test/test_piccione.gd" id="1_eck4m"]
+[ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://SystemComponents/HurtBox/hurt_box.tscn" id="2_ce23s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jt466"]
 
@@ -12,7 +12,7 @@ albedo_color = Color(0.9247875, 0.532055, 0.21528706, 1)
 material = SubResource("StandardMaterial3D_y85v3")
 
 [node name="TestUmano" type="Node3D" unique_id=2036464961 node_paths=PackedStringArray("hurtbox") groups=["humans_group"]]
-script = ExtResource("1_mi42k")
+script = ExtResource("1_eck4m")
 hurtbox = NodePath("HurtBox")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=873711607]
@@ -26,5 +26,5 @@ shape = SubResource("BoxShape3D_jt466")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1393819761]
 mesh = SubResource("BoxMesh_m2b3y")
 
-[node name="HurtBox" parent="." unique_id=1165844228 node_paths=PackedStringArray("actor") instance=ExtResource("2_hjxg3")]
+[node name="HurtBox" parent="." unique_id=1165844228 node_paths=PackedStringArray("actor") instance=ExtResource("2_ce23s")]
 actor = NodePath("..")

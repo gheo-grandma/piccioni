@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dviu5s7fhta5j"]
 
 [ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://Bullets/bullet_shared.gd" id="1_1m1i3"]
-[ext_resource type="Resource" uid="uid://bw3ph2luaj4au" path="res://Bullets/Schitto/piccione_schitto_bullet.tres" id="2_4w3vs"]
+[ext_resource type="Resource" uid="uid://bw3ph2luaj4au" path="res://Bullets/Piccioni/Schitto/piccione_schitto_bullet.tres" id="2_4w3vs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgl4u"]
 albedo_color = Color(0, 0.71594745, 0.77711207, 1)

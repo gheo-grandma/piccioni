@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://mrysheka8ytd"]
 
 [ext_resource type="Script" uid="uid://cttp6i5qf1sv1" path="res://Characters/character.gd" id="1_grpmf"]
-[ext_resource type="PackedScene" uid="uid://cccx6lqnirocd" path="res://SystemComponents/movement.tscn" id="1_rew0r"]
-[ext_resource type="PackedScene" uid="uid://p5bh6hll3pre" path="res://SystemComponents/mouse_rotation.tscn" id="3_lddkv"]
+[ext_resource type="PackedScene" uid="uid://cccx6lqnirocd" path="res://SystemComponents/Movement/movement.tscn" id="1_rew0r"]
+[ext_resource type="PackedScene" uid="uid://p5bh6hll3pre" path="res://SystemComponents/MouseRotation/mouse_rotation.tscn" id="3_lddkv"]
 [ext_resource type="PackedScene" uid="uid://cua2gi0qhp3m7" path="res://Characters/aim.tscn" id="4_cue3b"]
-[ext_resource type="PackedScene" uid="uid://b4644qosqskgc" path="res://SystemComponents/shoot.tscn" id="5_m0ipg"]
-[ext_resource type="PackedScene" uid="uid://dviu5s7fhta5j" path="res://Bullets/Schitto/schitto_base.tscn" id="6_wgi5j"]
-[ext_resource type="PackedScene" uid="uid://bg61f1lmiol3h" path="res://SystemComponents/flight.tscn" id="8_l28nw"]
-[ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://Bullets/Schitto/hurt_box.tscn" id="8_tsril"]
+[ext_resource type="PackedScene" uid="uid://b4644qosqskgc" path="res://SystemComponents/Shoot/shoot.tscn" id="5_m0ipg"]
+[ext_resource type="PackedScene" uid="uid://dviu5s7fhta5j" path="res://Bullets/Piccioni/Schitto/schitto_base.tscn" id="6_wgi5j"]
+[ext_resource type="PackedScene" uid="uid://bg61f1lmiol3h" path="res://SystemComponents/Flight/flight.tscn" id="8_l28nw"]
+[ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://SystemComponents/HurtBox/hurt_box.tscn" id="8_tsril"]
 [ext_resource type="Resource" uid="uid://70evmm01rq3c" path="res://Resources/Piccione_hurtbox.tres" id="9_tsril"]
-[ext_resource type="PackedScene" uid="uid://63w88x1wm4hb" path="res://Resources/ammo_count.tscn" id="10_ggbtc"]
+[ext_resource type="PackedScene" uid="uid://63w88x1wm4hb" path="res://SystemComponents/AmmoCount/ammo_count.tscn" id="10_ggbtc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rqmv5"]
 height = 1.2856445

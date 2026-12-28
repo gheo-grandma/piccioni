@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ckmo5i3ssiqqe"]
+
+[ext_resource type="PackedScene" uid="uid://c5bk7euq35u8g" path="res://Bullets/Pickup/pickup_bullet.tscn" id="1_denh3"]
+[ext_resource type="Resource" uid="uid://bwld7il1duaq6" path="res://Bullets/Pickup/Humans/pick_sasso.tres" id="2_fxg12"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xfdc7"]
+
+[node name="PickupSasso" type="Node3D" unique_id=1681204025]
+
+[node name="PickupPalla" parent="." unique_id=456857197 instance=ExtResource("1_denh3")]
+pickup_data = ExtResource("2_fxg12")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PickupPalla" unique_id=581420847]
+mesh = SubResource("CylinderMesh_xfdc7")

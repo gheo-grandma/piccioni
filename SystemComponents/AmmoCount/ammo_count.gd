@@ -10,7 +10,7 @@ var current_count : int = 1
 var max_count : int = 1
 
 func _ready():
-	_reset_ammo_count(5)
+	_reset_ammo_count(7)
 	
 	
 ## Cambia il max count dell'arma corrente

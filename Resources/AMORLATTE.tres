@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://0hs8wcxrg3hr"]
+
+[ext_resource type="FontFile" uid="uid://b67oe5j6har6s" path="res://SystemComponents/Amorlate.ttf" id="1_smv60"]
+
+[resource]
+default_font = ExtResource("1_smv60")
+default_font_size = 54
+/colors/black = Color(0, 0, 0, 1)

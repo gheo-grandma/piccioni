@@ -1,14 +1,18 @@
 extends Node
+class_name ShootComponent
 
 @export var actor : CharacterBody3D
 @export var my_camera : Camera3D
 
+signal has_shot
+
 func _ready():
 	pass
 	
-func _process(delta : float):
-	if Input.is_action_just_pressed("shoot"):
+func _process(_delta : float):
+	if Input.is_action_just_pressed("shoot") and actor.can_shoot:
 		var direction : Vector3 = -my_camera.global_transform.basis.z
 		var bullet = actor.active_bullet.instantiate()
-		bullet.create(direction, my_camera.global_position + direction * 0.5)
 		add_child(bullet)
+		bullet.create(direction, my_camera.global_position + direction * 0.5)
+		has_shot.emit()

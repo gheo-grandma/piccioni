@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b4ofh8vk1iy3b"]
 
-[ext_resource type="PackedScene" uid="uid://vpdahqnenvxl" path="res://test_character.tscn" id="1_s41d2"]
+[ext_resource type="PackedScene" uid="uid://vpdahqnenvxl" path="res://test_piccione.tscn" id="1_s41d2"]
+[ext_resource type="PackedScene" uid="uid://bx07otg2pj7yr" path="res://Characters/human.tscn" id="1_uhyyw"]
 [ext_resource type="PackedScene" uid="uid://dig0uisto40n7" path="res://Levels/Piazza_delle_Briciole.blend" id="2_wav5q"]
-[ext_resource type="PackedScene" uid="uid://mrysheka8ytd" path="res://Characters/piccione.tscn" id="3_xto7t"]
 [ext_resource type="PackedScene" uid="uid://u3wfqo28dy5i" path="res://test_umano.tscn" id="4_xto7t"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
@@ -25,7 +25,8 @@ size = Vector3(41.541992, 1, 35.626953)
 
 [node name="Level" type="Node3D" unique_id=2022090037]
 
-[node name="Piccione" parent="." unique_id=474218307 instance=ExtResource("3_xto7t")]
+[node name="Human" parent="." unique_id=1964824595 instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1589585512]
 environment = SubResource("Environment_0b4ue")

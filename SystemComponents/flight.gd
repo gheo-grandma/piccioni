@@ -1,0 +1,12 @@
+extends Node
+
+@export var actor : CharacterBody3D
+@export var flight_speed : float = 12.0
+
+func _physics_process(_delta):
+	var altitudine : float = Input.get_axis("lower", "rise")
+	
+	if altitudine != 0.0:
+		actor.velocity.y = altitudine * flight_speed
+	else:
+		actor.velocity.y = lerp(actor.velocity.y, 0.0, 0.1)

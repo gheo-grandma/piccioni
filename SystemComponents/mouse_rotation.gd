@@ -2,7 +2,7 @@ class_name MouseRotation
 extends Node
 
 # sensitivity da 1 a 100, faccio X / 10000
-@export var sensitivity : float = 10.0
+@export var sensitivity : float = 16.0
 @export var my_camera : Camera3D
 @export var actor : CharacterBody3D
 
@@ -14,7 +14,7 @@ func _ready():
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	my_camera.rotation.x = clamp(my_camera.rotation.x, -1, 1)
 	
 	#debug

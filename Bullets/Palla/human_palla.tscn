@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b6yag214nmd4m"]
 
-[ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://Bullets/human_palla.gd" id="1_8li45"]
+[ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://Bullets/bullet_shared.gd" id="1_et6o8"]
+[ext_resource type="Resource" uid="uid://cqh2wqmcgx7wx" path="res://Bullets/Palla/human_palla_bullet.tres" id="2_gxv3i"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgl4u"]
 albedo_color = Color(1, 0.44313726, 0, 1)
@@ -14,8 +15,9 @@ radius = 0.25380895
 [node name="HumanPalla" type="RigidBody3D" unique_id=1611688368 groups=["human_bullets"]]
 collision_layer = 8
 collision_mask = 4
-script = ExtResource("1_8li45")
-bullet_speed = 6.0
+gravity_scale = 0.0
+script = ExtResource("1_et6o8")
+bullet_data = ExtResource("2_gxv3i")
 
 [node name="BulletShape" type="MeshInstance3D" parent="." unique_id=740614837]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

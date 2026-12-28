@@ -7,7 +7,7 @@ extends Node
 
 signal is_jumping(value)
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if not actor.is_on_floor():
 		actor.velocity.y -= gravity
 		is_jumping.emit(true)

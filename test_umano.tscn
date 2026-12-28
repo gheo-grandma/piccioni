@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://u3wfqo28dy5i"]
 
 [ext_resource type="Script" uid="uid://51fdqduuhdaf" path="res://test_piccione.gd" id="1_mi42k"]
+[ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://Bullets/Schitto/hurt_box.tscn" id="2_hjxg3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jt466"]
 
@@ -10,11 +11,9 @@ albedo_color = Color(0.9247875, 0.532055, 0.21528706, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_m2b3y"]
 material = SubResource("StandardMaterial3D_y85v3")
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_y85v3"]
-radius = 0.73261535
-
-[node name="TestUmano" type="Node3D" unique_id=2036464961 groups=["humans_group"]]
+[node name="TestUmano" type="Node3D" unique_id=2036464961 node_paths=PackedStringArray("hurtbox") groups=["humans_group"]]
 script = ExtResource("1_mi42k")
+hurtbox = NodePath("HurtBox")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=873711607]
 collision_layer = 3
@@ -27,11 +26,5 @@ shape = SubResource("BoxShape3D_jt466")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1393819761]
 mesh = SubResource("BoxMesh_m2b3y")
 
-[node name="HurtBox" type="Area3D" parent="RigidBody3D" unique_id=1556220135 groups=["humans_group"]]
-collision_layer = 3
-collision_mask = 17
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D/HurtBox" unique_id=1731967472]
-shape = SubResource("SphereShape3D_y85v3")
-
-[connection signal="body_entered" from="RigidBody3D/HurtBox" to="." method="_on_hurt_box_body_entered"]
+[node name="HurtBox" parent="." unique_id=1165844228 node_paths=PackedStringArray("actor") instance=ExtResource("2_hjxg3")]
+actor = NodePath("..")

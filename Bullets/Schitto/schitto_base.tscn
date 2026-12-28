@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dviu5s7fhta5j"]
 
-[ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://Bullets/human_palla.gd" id="1_w3kqi"]
+[ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://Bullets/bullet_shared.gd" id="1_1m1i3"]
+[ext_resource type="Resource" uid="uid://bw3ph2luaj4au" path="res://Bullets/Schitto/piccione_schitto_bullet.tres" id="2_4w3vs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tgl4u"]
 albedo_color = Color(0, 0.71594745, 0.77711207, 1)
@@ -11,11 +12,13 @@ material = SubResource("StandardMaterial3D_tgl4u")
 [sub_resource type="SphereShape3D" id="SphereShape3D_3cp47"]
 radius = 0.49764434
 
-[node name="HumanPalla" type="RigidBody3D" unique_id=1611688368 groups=["piccione_bullets"]]
+[node name="PiccioneSchitto" type="RigidBody3D" unique_id=1611688368 groups=["piccione_bullets"]]
 collision_layer = 17
 collision_mask = 2
-script = ExtResource("1_w3kqi")
+gravity_scale = 0.0
+script = ExtResource("1_1m1i3")
 bullet_speed = 8.0
+bullet_data = ExtResource("2_4w3vs")
 
 [node name="BulletShape" type="MeshInstance3D" parent="." unique_id=740614837]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)

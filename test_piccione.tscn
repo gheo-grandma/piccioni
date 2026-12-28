@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://vpdahqnenvxl"]
+
+[ext_resource type="Script" uid="uid://51fdqduuhdaf" path="res://test_piccione.gd" id="1_y85v3"]
+[ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://Bullets/Schitto/hurt_box.tscn" id="2_0p5cd"]
+[ext_resource type="Resource" uid="uid://70evmm01rq3c" path="res://Resources/Piccione_hurtbox.tres" id="3_0p5cd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jt466"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_m2b3y"]
+
+[node name="TestPiccione" type="Node3D" unique_id=791331601 node_paths=PackedStringArray("hurtbox") groups=["piccioni_group"]]
+script = ExtResource("1_y85v3")
+hurtbox = NodePath("HurtBox")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=873711607]
+gravity_scale = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1254308231]
+shape = SubResource("BoxShape3D_jt466")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1393819761]
+mesh = SubResource("BoxMesh_m2b3y")
+
+[node name="HurtBox" parent="." unique_id=1165844228 node_paths=PackedStringArray("actor") instance=ExtResource("2_0p5cd")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+collision_layer = 4
+collision_mask = 8
+hurtbox_data = ExtResource("3_0p5cd")
+actor = NodePath("..")

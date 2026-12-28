@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HurtBoxData" format=3 uid="uid://70evmm01rq3c"]
+
+[ext_resource type="Script" uid="uid://cudffknafwx2n" path="res://Resources/hurtbox_data.gd" id="1_7xvpy"]
+
+[resource]
+script = ExtResource("1_7xvpy")
+hurt_layer = 4
+hurt_mask = 8
+metadata/_custom_type_script = "uid://cudffknafwx2n"

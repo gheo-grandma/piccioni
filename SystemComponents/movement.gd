@@ -10,7 +10,7 @@ extends Node
 
 signal is_moving(value : bool)
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	# prendo la direzione dal controller
 	var input_dir = Input.get_vector("a", "d", "w", "s")
 	
@@ -18,14 +18,6 @@ func _physics_process(delta):
 	var direction = (actor.global_transform.basis * Vector3(input_dir.x, 0, input_dir.y)) 
 	direction.y = 0.0 # Impedisce al movimento orizzontale di far "volare" il player direction = direction.normalized()
 	
-	
-	# rise e lower per piccioni
-	if actor.is_in_group("piccioni_group"):
-		var altitudine : Vector2 = Input.get_vector("lower", "rise", "", "")
-		if altitudine != Vector2.ZERO:
-			actor.velocity.y = altitudine.x * delta * flight_speed
-		else:
-			actor.velocity.y = lerp(actor.velocity.y, 0.0, 0.1)
 	
 	# se non è nulla mi muovo
 	if direction != Vector3.ZERO:
@@ -51,5 +43,5 @@ func _physics_process(delta):
 		actor.velocity.x = lerp(actor.velocity.x, 0.0, 0.1)
 		actor.velocity.z = lerp(actor.velocity.z, 0.0, 0.1)
 		is_moving.emit(false)
-	actor.move_and_slide()
+	#actor.move_and_slide()
 	

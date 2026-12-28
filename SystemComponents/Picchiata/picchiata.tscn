@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dkme2bhx71dwq"]
+
+[ext_resource type="Script" uid="uid://chjb47p45u2ri" path="res://SystemComponents/Picchiata/picchiata.gd" id="1_xvky7"]
+
+[node name="Picchiata" type="Node" unique_id=919049149]
+script = ExtResource("1_xvky7")

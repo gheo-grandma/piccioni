@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://o5ftmcfdilai" path="res://Bullets/Pickup/pickup_bullet.gd" id="1_78842"]
 [ext_resource type="Resource" uid="uid://1f7w6tekanka" path="res://Bullets/Pickup/Humans/pick_palla.tres" id="2_t2xht"]
 [ext_resource type="PackedScene" uid="uid://b6ei7djk8c7tj" path="res://Bullets/Pickup/oscillatore.tscn" id="3_t2xht"]
+[ext_resource type="PackedScene" uid="uid://bs61gnbbtylv2" path="res://SystemComponents/Picchiata/picchiata_range.tscn" id="4_cj44u"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xxyyu"]
 radius = 1.0
@@ -18,5 +19,8 @@ shape = SubResource("SphereShape3D_xxyyu")
 actor = NodePath("..")
 amplitude = 0.4
 speed = 0.005
+
+[node name="PicchiataRange" parent="." unique_id=688316703 node_paths=PackedStringArray("item") instance=ExtResource("4_cj44u")]
+item = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

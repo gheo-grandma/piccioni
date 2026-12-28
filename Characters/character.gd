@@ -17,12 +17,15 @@ extends CharacterBody3D
 @export var mouse_rot : MouseRotation
 @export var jump : JumpComponent
 @export var flight : FlightComponent
+@export var picchiata : Picchiata
 
 var can_shoot : bool = true
 
 var is_shot : bool = false
 var initial_bullet : PackedScene
 var initial_weapon : BulletsData
+var closest_for_picchiata : Vector3  = Vector3.ZERO # per piccioni
+var is_picchiata_active : bool = false
 
 func _ready():
 	hurtbox.was_hit.connect(_hit_me)
@@ -53,19 +56,32 @@ func _physics_process(_delta):
 	if input_cmd:
 		var comand = input_cmd.read_commands()
 		if movement:
-			movement.apply_move(comand.move_dir, comand.run_held)
+			if not is_picchiata_active:
+				movement.apply_move(comand.move_dir, comand.run_held)
+			
+		if picchiata:
+			if comand.picchiata_pressed and closest_for_picchiata != Vector3.ZERO:
+				is_picchiata_active = true
+				
+			if is_picchiata_active:
+				var _direction : Vector3 = closest_for_picchiata - global_position
+	
+				movement.apply_picchiata(_direction.normalized())
+				if is_on_floor():
+					is_picchiata_active = false
 			
 		if jump:
 			jump.apply_jump(comand.jump_pressed)
 			
 		if flight:
-			flight.apply_flight(comand.flight_axis)
+			if not is_picchiata_active:
+				flight.apply_flight(comand.flight_axis)
 			
 		if shoot:
-			if comand.shoot_pressed:
+			if comand.shoot_pressed and not is_picchiata_active:
 				shoot.apply_shoot()
 			
-		if mouse_rot:
+		if mouse_rot and not is_picchiata_active:
 			mouse_rot.apply_look(comand.look_delta)
 			
 		move_and_slide()

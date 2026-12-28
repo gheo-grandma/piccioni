@@ -17,5 +17,6 @@ func read_commands() -> ActorCommands:
 	cmd.flight_axis = 0.0
 	cmd.shoot_pressed = false
 	cmd.look_delta = Vector2.ZERO
+	cmd.picchiata_pressed = false
 
 	return cmd

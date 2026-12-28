@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://70evmm01rq3c" path="res://Resources/Piccione_hurtbox.tres" id="9_tsril"]
 [ext_resource type="PackedScene" uid="uid://dldmofvjvyrdk" path="res://respawn.tscn" id="11_1115y"]
 [ext_resource type="PackedScene" uid="uid://c8k73fq6basgy" path="res://Characters/shot_marker.tscn" id="12_haxf0"]
+[ext_resource type="PackedScene" uid="uid://dkme2bhx71dwq" path="res://SystemComponents/Picchiata/picchiata.tscn" id="13_ahwbt"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rqmv5"]
 height = 1.2856445
@@ -24,7 +25,7 @@ material = SubResource("StandardMaterial3D_k2pvf")
 radius = 0.33691406
 height = 1.2436523
 
-[node name="Piccione" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "spawn_timer", "shoot", "weapon_manager", "movement", "mouse_rot", "flight") groups=["piccioni_group"]]
+[node name="Piccione" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "spawn_timer", "shoot", "weapon_manager", "movement", "mouse_rot", "flight", "picchiata") groups=["piccioni_group"]]
 collision_layer = 5
 collision_mask = 9
 script = ExtResource("1_grpmf")
@@ -36,6 +37,7 @@ weapon_manager = NodePath("WeaponManager")
 movement = NodePath("Movement")
 mouse_rot = NodePath("MouseRotation")
 flight = NodePath("Flight")
+picchiata = NodePath("Picchiata")
 
 [node name="HurtBox" parent="." unique_id=1165844228 node_paths=PackedStringArray("actor") instance=ExtResource("8_tsril")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2986039, 0)
@@ -77,4 +79,7 @@ current_weapon = ExtResource("9_haxf0")
 actor = NodePath("..")
 
 [node name="MarkShot" parent="." unique_id=181241772 node_paths=PackedStringArray("actor") instance=ExtResource("12_haxf0")]
+actor = NodePath("..")
+
+[node name="Picchiata" parent="." unique_id=919049149 node_paths=PackedStringArray("actor") instance=ExtResource("13_ahwbt")]
 actor = NodePath("..")

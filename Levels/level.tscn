@@ -34,11 +34,13 @@ size = Vector3(41.541992, 1, 35.626953)
 
 [node name="Piazza" type="Node3D" unique_id=2022090037]
 
-[node name="TimeLeft" parent="." unique_id=1252418297 instance=ExtResource("8_ecu0b")]
+[node name="UI" type="Node" parent="." unique_id=567164098]
 
-[node name="Aim" parent="." unique_id=88189644 instance=ExtResource("2_ugh17")]
+[node name="TimeLeft" parent="UI" unique_id=1252418297 instance=ExtResource("8_ecu0b")]
 
-[node name="Points" parent="." unique_id=620589097 instance=ExtResource("1_vx8ih")]
+[node name="Aim" parent="UI" unique_id=88189644 instance=ExtResource("2_ugh17")]
+
+[node name="Points" parent="UI" unique_id=620589097 instance=ExtResource("1_vx8ih")]
 
 [node name="Player" type="Node" parent="." unique_id=911019748]
 
@@ -60,15 +62,6 @@ environment = SubResource("Environment_0b4ue")
 shape = SubResource("BoxShape3D_vonw3")
 
 [node name="Piazza_delle_Briciole" parent="." unique_id=1304798902 instance=ExtResource("2_wav5q")]
-
-[node name="PickupPalla" parent="." unique_id=1089536046 instance=ExtResource("5_t80w2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
-
-[node name="PickupSasso" parent="." unique_id=1681204025 instance=ExtResource("6_8a2b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 0)
-
-[node name="PickupSchitto" parent="." unique_id=446766925 instance=ExtResource("7_8a2b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 8)
 
 [node name="EmptyInput" parent="." unique_id=670913876 instance=ExtResource("11_eabcg")]
 
@@ -94,32 +87,45 @@ input_cmd = NodePath("../../EmptyInput")
 
 [node name="Human" parent="Umani" unique_id=2088459178 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("1_uhyyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6)
-spawn_points = [NodePath("../../HumanSpawnPoint"), NodePath("../../HumanSpawnPoint2"), NodePath("../../HumanSpawnPoint3"), NodePath("../../HumanSpawnPoint4")]
+spawn_points = [NodePath("../../SpawnPoints/HumanSpawnPoint"), NodePath("../../SpawnPoints/HumanSpawnPoint2"), NodePath("../../SpawnPoints/HumanSpawnPoint3"), NodePath("../../SpawnPoints/HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
 [node name="Human2" parent="Umani" unique_id=1456155933 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("1_uhyyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3, 9)
-spawn_points = [NodePath("../../HumanSpawnPoint"), NodePath("../../HumanSpawnPoint2"), NodePath("../../HumanSpawnPoint3"), NodePath("../../HumanSpawnPoint4")]
+spawn_points = [NodePath("../../SpawnPoints/HumanSpawnPoint"), NodePath("../../SpawnPoints/HumanSpawnPoint2"), NodePath("../../SpawnPoints/HumanSpawnPoint3"), NodePath("../../SpawnPoints/HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
 [node name="Human3" parent="Umani" unique_id=1086761425 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("1_uhyyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3, 4)
-spawn_points = [NodePath("../../HumanSpawnPoint"), NodePath("../../HumanSpawnPoint2"), NodePath("../../HumanSpawnPoint3"), NodePath("../../HumanSpawnPoint4")]
+spawn_points = [NodePath("../../SpawnPoints/HumanSpawnPoint"), NodePath("../../SpawnPoints/HumanSpawnPoint2"), NodePath("../../SpawnPoints/HumanSpawnPoint3"), NodePath("../../SpawnPoints/HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
 [node name="Human4" parent="Umani" unique_id=1347933937 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("1_uhyyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, 1)
-spawn_points = [NodePath("../../HumanSpawnPoint"), NodePath("../../HumanSpawnPoint2"), NodePath("../../HumanSpawnPoint3"), NodePath("../../HumanSpawnPoint4")]
+spawn_points = [NodePath("../../SpawnPoints/HumanSpawnPoint"), NodePath("../../SpawnPoints/HumanSpawnPoint2"), NodePath("../../SpawnPoints/HumanSpawnPoint3"), NodePath("../../SpawnPoints/HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
-[node name="HumanSpawnPoint" parent="." unique_id=1934249420 instance=ExtResource("13_dvejp")]
+[node name="PickupItems" type="Node3D" parent="." unique_id=828107877]
+
+[node name="PickupPalla" parent="PickupItems" unique_id=1089536046 instance=ExtResource("5_t80w2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
+
+[node name="PickupSasso" parent="PickupItems" unique_id=1681204025 instance=ExtResource("6_8a2b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 0)
+
+[node name="PickupSchitto" parent="PickupItems" unique_id=446766925 instance=ExtResource("7_8a2b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 8)
+
+[node name="SpawnPoints" type="Node" parent="." unique_id=1347523619]
+
+[node name="HumanSpawnPoint" parent="SpawnPoints" unique_id=1934249420 instance=ExtResource("13_dvejp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10)
 
-[node name="HumanSpawnPoint2" parent="." unique_id=920468192 instance=ExtResource("13_dvejp")]
+[node name="HumanSpawnPoint2" parent="SpawnPoints" unique_id=920468192 instance=ExtResource("13_dvejp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 7)
 
-[node name="HumanSpawnPoint3" parent="." unique_id=975280053 instance=ExtResource("13_dvejp")]
+[node name="HumanSpawnPoint3" parent="SpawnPoints" unique_id=975280053 instance=ExtResource("13_dvejp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 7)
 
-[node name="HumanSpawnPoint4" parent="." unique_id=233421254 instance=ExtResource("13_dvejp")]
+[node name="HumanSpawnPoint4" parent="SpawnPoints" unique_id=233421254 instance=ExtResource("13_dvejp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 9)

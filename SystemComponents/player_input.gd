@@ -22,6 +22,7 @@ func read_commands() -> ActorCommands:
 	cmd.jump_pressed = Input.is_action_just_pressed("action")
 	cmd.flight_axis = Input.get_axis("lower", "rise")
 	cmd.shoot_pressed = Input.is_action_just_pressed("shoot")
+	cmd.picchiata_pressed = Input.is_action_just_pressed("picchiata")
 	cmd.look_delta = mouse_delta
 	
 	# resetto mouse delta

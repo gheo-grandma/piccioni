@@ -53,6 +53,10 @@ func apply_move(input_dir: Vector2, running: bool):
 	var direction = (actor.global_transform.basis * Vector3(input_dir.x, 0, input_dir.y))
 	var current_speed = speed
 	
+	# se il character è stato colpito, non si può più muovere
+	if actor.is_shot:
+		speed = 0
+	
 	# se l'actor command mi dice che sto correndo, corro
 	if running and actor.is_in_group("humans_group"):
 		current_speed *= run_multiplier

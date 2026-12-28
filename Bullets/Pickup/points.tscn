@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://vsvgdk2ne4k6"]
+
+[ext_resource type="Script" uid="uid://d2lii6eb7peed" path="res://points.gd" id="1_23hbe"]
+[ext_resource type="Theme" uid="uid://0hs8wcxrg3hr" path="res://Resources/AMORLATTE.tres" id="2_3hqcg"]
+[ext_resource type="Texture2D" uid="uid://cicmq0tm33rk8" path="res://texture/human_face.png" id="3_5xo3s"]
+[ext_resource type="Texture2D" uid="uid://fmadqdv8pmbw" path="res://texture/piccione_face.png" id="4_8yrh2"]
+
+[node name="Points" type="Control" unique_id=620589097]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_23hbe")
+
+[node name="HumanScore" type="Label" parent="." unique_id=226771896]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 137.0
+offset_top = 38.0
+offset_right = -972.0
+offset_bottom = -609.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_3hqcg")
+text = "PUNTI"
+
+[node name="PiccioniScore" type="Label" parent="." unique_id=1301293154]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 982.0
+offset_top = 41.0
+offset_right = -127.0
+offset_bottom = -606.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_3hqcg")
+text = "PUNTI"
+horizontal_alignment = 2
+
+[node name="HumanFace" type="Sprite2D" parent="." unique_id=1881347304]
+position = Vector2(57.25, 57.25)
+scale = Vector2(0.112792976, 0.112792976)
+texture = ExtResource("3_5xo3s")
+
+[node name="PiccioneFace" type="Sprite2D" parent="." unique_id=287556301]
+position = Vector2(1218.25, 65.75)
+scale = Vector2(0.11572268, 0.11572268)
+texture = ExtResource("4_8yrh2")

@@ -1,5 +1,5 @@
 class_name InputSource
 extends Node
 
-func read_comands() -> ActorCommands:
+func read_commands() -> ActorCommands:
 	return ActorCommands.new()

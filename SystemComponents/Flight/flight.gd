@@ -14,6 +14,10 @@ func _physics_process(_delta):
 		actor.velocity.y = lerp(actor.velocity.y, 0.0, 0.1)
 
 func apply_flight(altitudine : float):
+	# se il piccione è stato colpito, lo lascio cadere a terra
+	if actor.is_shot:
+		altitudine = -1.0
+		
 	if altitudine != 0.0:
 		actor.velocity.y = altitudine * flight_speed
 	else:

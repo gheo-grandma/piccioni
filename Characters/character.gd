@@ -17,6 +17,10 @@ extends CharacterBody3D
 
 var can_shoot : bool = true
 
+var is_shot : bool = false
+var initial_bullet : PackedScene
+var initial_weapon : BulletsData
+
 func _ready():
 	hurtbox.was_hit.connect(_hit_me)
 	if ammo_count : 
@@ -25,7 +29,22 @@ func _ready():
 	# inizializzo la UI, questo perché nil ready del root avviene dopo, quindi non c'è ancora il collegamento dei segnali
 	if ammo_count:
 		ammo_count.update_count(weapon_manager.ammo_count, weapon_manager.max_count)
+		
+	# lo prendo per ricreare il character
+	initial_bullet = active_bullet
+	initial_weapon = weapon_manager.current_weapon
 
+# per reinizializzare il character allo spawn, riparto con le sue munizioni e l'arma in mano all'inizio del match
+func _init_character():
+	active_bullet = initial_bullet
+	weapon_manager.current_weapon = initial_weapon
+	weapon_manager.ammo_count = weapon_manager.current_weapon.max_ammo
+	weapon_manager.max_count = weapon_manager.ammo_count
+	if ammo_count:
+		ammo_count.update_count(weapon_manager.ammo_count, weapon_manager.max_count)
+	
+	is_shot = false
+	# riposiziono ad un marker casuale per lo spawn qui sotto, ma non ho ancora il codice
 
 func _physics_process(_delta):
 	if input_cmd:
@@ -50,7 +69,8 @@ func _physics_process(_delta):
 
 
 func _hit_me():
-	queue_free()
+	is_shot = true
+	#queue_free()
 
 	
 func _picked_up_weapon(_weapon_data : PickupStats):

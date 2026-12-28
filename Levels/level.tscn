@@ -2,13 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://63w88x1wm4hb" path="res://SystemComponents/AmmoCount/ammo_count.tscn" id="1_t2u7g"]
 [ext_resource type="PackedScene" uid="uid://bx07otg2pj7yr" path="res://Characters/human.tscn" id="1_uhyyw"]
+[ext_resource type="PackedScene" uid="uid://vsvgdk2ne4k6" path="res://Bullets/Pickup/points.tscn" id="1_vx8ih"]
+[ext_resource type="PackedScene" uid="uid://cua2gi0qhp3m7" path="res://Characters/aim.tscn" id="2_ugh17"]
 [ext_resource type="PackedScene" uid="uid://dig0uisto40n7" path="res://Levels/Piazza_delle_Briciole.blend" id="2_wav5q"]
 [ext_resource type="PackedScene" uid="uid://mrysheka8ytd" path="res://Characters/piccione.tscn" id="3_xto7t"]
 [ext_resource type="PackedScene" uid="uid://c37l7atnmfals" path="res://Bullets/Pickup/Humans/pickup_palla.tscn" id="5_t80w2"]
 [ext_resource type="PackedScene" uid="uid://ckmo5i3ssiqqe" path="res://Bullets/Pickup/Humans/pickup_sasso.tscn" id="6_8a2b0"]
 [ext_resource type="PackedScene" uid="uid://bo355gyewoayg" path="res://Bullets/Pickup/Piccioni/pickup_schitto.tscn" id="7_8a2b0"]
 [ext_resource type="PackedScene" uid="uid://et250u5cakg3" path="res://SystemComponents/time_left.tscn" id="8_ecu0b"]
-[ext_resource type="PackedScene" uid="uid://vvneabnfb6de" path="res://Bullets/Pickup/player_input.tscn" id="10_vx8ih"]
+[ext_resource type="PackedScene" uid="uid://vvneabnfb6de" path="res://SystemComponents/player_input.tscn" id="10_vx8ih"]
+[ext_resource type="PackedScene" uid="uid://bqv1cb7cxwj4e" path="res://SystemComponents/empty_input.tscn" id="11_eabcg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_top_color = Color(0.22196236, 0.47414327, 0.64709437, 1)
@@ -28,7 +31,13 @@ glow_enabled = true
 [sub_resource type="BoxShape3D" id="BoxShape3D_vonw3"]
 size = Vector3(41.541992, 1, 35.626953)
 
-[node name="Level" type="Node3D" unique_id=2022090037]
+[node name="Piazza" type="Node3D" unique_id=2022090037]
+
+[node name="TimeLeft" parent="." unique_id=1252418297 instance=ExtResource("8_ecu0b")]
+
+[node name="Aim" parent="." unique_id=88189644 instance=ExtResource("2_ugh17")]
+
+[node name="Points" parent="." unique_id=620589097 instance=ExtResource("1_vx8ih")]
 
 [node name="Player" type="Node" parent="." unique_id=911019748]
 
@@ -41,14 +50,12 @@ input_cmd = NodePath("../PlayerInput")
 
 [node name="PlayerInput" parent="Player" unique_id=1104294780 instance=ExtResource("10_vx8ih")]
 
-[node name="TimeLeft" parent="." unique_id=1252418297 instance=ExtResource("8_ecu0b")]
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1589585512]
 environment = SubResource("Environment_0b4ue")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=625599020]
+[node name="floor" type="StaticBody3D" parent="." unique_id=625599020]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=381042349]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=381042349]
 shape = SubResource("BoxShape3D_vonw3")
 
 [node name="Piazza_delle_Briciole" parent="." unique_id=1304798902 instance=ExtResource("2_wav5q")]
@@ -62,30 +69,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 0)
 [node name="PickupSchitto" parent="." unique_id=446766925 instance=ExtResource("7_8a2b0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 8)
 
+[node name="EmptyInput" parent="." unique_id=670913876 instance=ExtResource("11_eabcg")]
+
 [node name="Piccioni" type="Node" parent="." unique_id=1172572974]
 
-[node name="Piccione" parent="Piccioni" unique_id=1566555648 instance=ExtResource("3_xto7t")]
+[node name="Piccione" parent="Piccioni" unique_id=1566555648 node_paths=PackedStringArray("input_cmd") instance=ExtResource("3_xto7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+input_cmd = NodePath("../../EmptyInput")
 
-[node name="Piccione2" parent="Piccioni" unique_id=1272427888 instance=ExtResource("3_xto7t")]
+[node name="Piccione2" parent="Piccioni" unique_id=1272427888 node_paths=PackedStringArray("input_cmd") instance=ExtResource("3_xto7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4, -5)
+input_cmd = NodePath("../../EmptyInput")
 
-[node name="Piccione3" parent="Piccioni" unique_id=1292922556 instance=ExtResource("3_xto7t")]
+[node name="Piccione3" parent="Piccioni" unique_id=1292922556 node_paths=PackedStringArray("input_cmd") instance=ExtResource("3_xto7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 8, 0)
+input_cmd = NodePath("../../EmptyInput")
 
-[node name="Piccione4" parent="Piccioni" unique_id=418125262 instance=ExtResource("3_xto7t")]
+[node name="Piccione4" parent="Piccioni" unique_id=418125262 node_paths=PackedStringArray("input_cmd") instance=ExtResource("3_xto7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 7, 0)
+input_cmd = NodePath("../../EmptyInput")
 
 [node name="Umani" type="Node" parent="." unique_id=1499929838]
 
-[node name="Human" parent="Umani" unique_id=2088459178 instance=ExtResource("1_uhyyw")]
+[node name="Human" parent="Umani" unique_id=2088459178 node_paths=PackedStringArray("input_cmd") instance=ExtResource("1_uhyyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6)
+input_cmd = NodePath("../../EmptyInput")
 
-[node name="Human2" parent="Umani" unique_id=245281538 instance=ExtResource("1_uhyyw")]
+[node name="Human2" parent="Umani" unique_id=245281538 node_paths=PackedStringArray("input_cmd") instance=ExtResource("1_uhyyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, 8)
+input_cmd = NodePath("../../EmptyInput")
 
-[node name="Human3" parent="Umani" unique_id=1955536008 instance=ExtResource("1_uhyyw")]
+[node name="Human3" parent="Umani" unique_id=1955536008 node_paths=PackedStringArray("input_cmd") instance=ExtResource("1_uhyyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 5)
+input_cmd = NodePath("../../EmptyInput")
 
-[node name="Human4" parent="Umani" unique_id=1866631922 instance=ExtResource("1_uhyyw")]
+[node name="Human4" parent="Umani" unique_id=1866631922 node_paths=PackedStringArray("input_cmd") instance=ExtResource("1_uhyyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, 4)
+input_cmd = NodePath("../../EmptyInput")

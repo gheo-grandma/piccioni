@@ -13,13 +13,17 @@ func _ready():
 
 func _on_body_entered(body):
 	print("CHECK COLLISIONE")
-	if actor.is_in_group("humans_group") and body.is_in_group("piccione_bullets"):
+	if actor.is_in_group("humans_group") and body.is_in_group("piccione_bullets") and not actor.is_shot:
+		actor.is_shot = true
 		print("HUMAN HIT BY PICCIONE")
+		GlobalEvents.scored_point.emit(0, 1)
 		was_hit.emit()
 
-	elif actor.is_in_group("piccioni_group") and body.is_in_group("human_bullets"):
+	elif actor.is_in_group("piccioni_group") and body.is_in_group("human_bullets") and not actor.is_shot:
+		actor.is_shot = true
 		print("PICCIONE HIT BY HUMAN")
 		was_hit.emit()
 		
+	# rimuovo il proiettile
 	if body.is_in_group("piccione_bullets") or body.is_in_group("human_bullets"):
 		body.queue_free()

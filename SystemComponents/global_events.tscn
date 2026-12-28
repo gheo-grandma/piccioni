@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqrk8nrdf0pyj"]
+
+[ext_resource type="Script" uid="uid://b02ngx86kxv5u" path="res://SystemComponents/global_events.gd" id="1_oh3i5"]
+
+[node name="GlobalEvents" type="Node" unique_id=1702085529]
+script = ExtResource("1_oh3i5")

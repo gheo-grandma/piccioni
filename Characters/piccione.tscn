@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cttp6i5qf1sv1" path="res://Characters/character.gd" id="1_grpmf"]
 [ext_resource type="PackedScene" uid="uid://cccx6lqnirocd" path="res://SystemComponents/Movement/movement.tscn" id="1_rew0r"]
 [ext_resource type="PackedScene" uid="uid://p5bh6hll3pre" path="res://SystemComponents/MouseRotation/mouse_rotation.tscn" id="3_lddkv"]
-[ext_resource type="PackedScene" uid="uid://cua2gi0qhp3m7" path="res://Characters/aim.tscn" id="4_cue3b"]
 [ext_resource type="PackedScene" uid="uid://b4644qosqskgc" path="res://SystemComponents/Shoot/shoot.tscn" id="5_m0ipg"]
 [ext_resource type="PackedScene" uid="uid://dviu5s7fhta5j" path="res://Bullets/Piccioni/Schitto/schitto_base.tscn" id="6_wgi5j"]
 [ext_resource type="PackedScene" uid="uid://c8nkp1x20y08" path="res://Bullets/Pickup/weapon_manager.tscn" id="8_1115y"]
@@ -59,8 +58,6 @@ actor = NodePath("..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05015123, -0.56560886)
 keep_aspect = 0
 fov = 108.2
-
-[node name="Aim" parent="." unique_id=88189644 instance=ExtResource("4_cue3b")]
 
 [node name="Shoot" parent="." unique_id=1538844419 node_paths=PackedStringArray("actor", "my_camera", "weapon_manager") instance=ExtResource("5_m0ipg")]
 actor = NodePath("..")

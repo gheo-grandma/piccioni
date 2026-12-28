@@ -14,4 +14,5 @@ func tick():
 		current_time -= 1
 		display.text = str(current_time)
 	else:
-		timer.sto()
+		timer.stop()
+		GlobalEvents.game_stopped.emit()

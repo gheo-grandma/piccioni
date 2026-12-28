@@ -11,6 +11,10 @@ func _unhandled_input(event: InputEvent):
 
 func read_commands() -> ActorCommands:
 	var cmd : ActorCommands = ActorCommands.new()
+	
+	# determino se posso ricevere gli input
+	if not GlobalEvents.is_match_running():
+		return cmd
 
 	# leggo tutti gli input del player
 	cmd.move_dir = Input.get_vector("a", "d", "w", "s")

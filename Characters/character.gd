@@ -64,9 +64,9 @@ func _physics_process(_delta):
 				is_picchiata_active = true
 				
 			if is_picchiata_active:
-				var _direction : Vector3 = closest_for_picchiata - global_position
+				var _direction : Vector3 = global_position.direction_to(closest_for_picchiata)
 	
-				movement.apply_picchiata(_direction.normalized())
+				movement.apply_picchiata(_direction)
 				if is_on_floor():
 					is_picchiata_active = false
 			
@@ -89,8 +89,8 @@ func _physics_process(_delta):
 
 func _hit_me():
 	is_shot = true
+	is_picchiata_active = false
 	spawn_timer.start()
-	#queue_free()
 
 	
 func _picked_up_weapon(_weapon_data : PickupStats):

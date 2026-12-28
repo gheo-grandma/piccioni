@@ -19,7 +19,7 @@ func read_commands() -> ActorCommands:
 	# leggo tutti gli input del player
 	cmd.move_dir = Input.get_vector("a", "d", "w", "s")
 	cmd.run_held = Input.is_action_pressed("run")
-	cmd.jump_pressed = Input.is_action_just_pressed("action")
+	cmd.jump_pressed = Input.is_action_just_pressed("jump")
 	cmd.flight_axis = Input.get_axis("lower", "rise")
 	cmd.shoot_pressed = Input.is_action_just_pressed("shoot")
 	cmd.picchiata_pressed = Input.is_action_just_pressed("picchiata")

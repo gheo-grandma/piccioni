@@ -65,17 +65,11 @@ func apply_move(input_dir: Vector2, running: bool):
 	actor.velocity.x = direction.x * current_speed
 	actor.velocity.z = direction.z * current_speed
 
-
-func apply_picchiata(input_dir: Vector3):
-	# uso l'input dell'actor command
-	var direction = (Vector3(input_dir.x, input_dir.y, input_dir.z))
-	var current_speed = speed * 1.9
-	
+func apply_picchiata(input_dir: Vector3):	
 	# se il character è stato colpito, non si può più muovere
 	if actor.is_shot:
+		actor.is_picchiata_active = false
 		speed = 0
-	
-	# imposto la velocity dell'actor
-	actor.velocity.x = direction.x * current_speed
-	actor.velocity.y = direction.y * current_speed
-	actor.velocity.z = direction.z * current_speed
+		
+	var current_speed = speed * 1.9
+	actor.velocity = input_dir * current_speed

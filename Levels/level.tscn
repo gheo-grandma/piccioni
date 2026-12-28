@@ -46,12 +46,12 @@ size = Vector3(41.541992, 1, 35.626953)
 
 [node name="AmmoCount" parent="Player" unique_id=1968557536 instance=ExtResource("1_t2u7g")]
 
-[node name="Piccione" parent="Player" unique_id=972718 node_paths=PackedStringArray("ammo_count", "input_cmd") instance=ExtResource("3_xto7t")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 7, -12)
+[node name="PlayerInput" parent="Player" unique_id=1104294780 instance=ExtResource("10_vx8ih")]
+
+[node name="Human" parent="Player" unique_id=972718 node_paths=PackedStringArray("ammo_count", "input_cmd") instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
 ammo_count = NodePath("../AmmoCount")
 input_cmd = NodePath("../PlayerInput")
-
-[node name="PlayerInput" parent="Player" unique_id=1104294780 instance=ExtResource("10_vx8ih")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1589585512]
 environment = SubResource("Environment_0b4ue")
@@ -67,20 +67,24 @@ shape = SubResource("BoxShape3D_vonw3")
 
 [node name="Piccioni" type="Node" parent="." unique_id=1172572974]
 
-[node name="Piccione" parent="Piccioni" unique_id=1566555648 node_paths=PackedStringArray("input_cmd") instance=ExtResource("3_xto7t")]
+[node name="Piccione" parent="Piccioni" unique_id=1566555648 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("3_xto7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+spawn_points = [NodePath("../../PiccioniSpawn/HumanSpawnPoint"), NodePath("../../PiccioniSpawn/HumanSpawnPoint2"), NodePath("../../PiccioniSpawn/HumanSpawnPoint3"), NodePath("../../PiccioniSpawn/HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
-[node name="Piccione2" parent="Piccioni" unique_id=1272427888 node_paths=PackedStringArray("input_cmd") instance=ExtResource("3_xto7t")]
+[node name="Piccione2" parent="Piccioni" unique_id=1272427888 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("3_xto7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4, -5)
+spawn_points = [NodePath("../../PiccioniSpawn/HumanSpawnPoint"), NodePath("../../PiccioniSpawn/HumanSpawnPoint2"), NodePath("../../PiccioniSpawn/HumanSpawnPoint3"), NodePath("../../PiccioniSpawn/HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
-[node name="Piccione3" parent="Piccioni" unique_id=1292922556 node_paths=PackedStringArray("input_cmd") instance=ExtResource("3_xto7t")]
+[node name="Piccione3" parent="Piccioni" unique_id=1292922556 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("3_xto7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 8, 0)
+spawn_points = [NodePath("../../PiccioniSpawn/HumanSpawnPoint"), NodePath("../../PiccioniSpawn/HumanSpawnPoint2"), NodePath("../../PiccioniSpawn/HumanSpawnPoint3"), NodePath("../../PiccioniSpawn/HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
-[node name="Piccione4" parent="Piccioni" unique_id=418125262 node_paths=PackedStringArray("input_cmd") instance=ExtResource("3_xto7t")]
+[node name="Piccione4" parent="Piccioni" unique_id=418125262 node_paths=PackedStringArray("spawn_points", "input_cmd") instance=ExtResource("3_xto7t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 7, 0)
+spawn_points = [NodePath("../../PiccioniSpawn/HumanSpawnPoint"), NodePath("../../PiccioniSpawn/HumanSpawnPoint2"), NodePath("../../PiccioniSpawn/HumanSpawnPoint3"), NodePath("../../PiccioniSpawn/HumanSpawnPoint4")]
 input_cmd = NodePath("../../EmptyInput")
 
 [node name="Umani" type="Node" parent="." unique_id=1499929838]
@@ -129,3 +133,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 7)
 
 [node name="HumanSpawnPoint4" parent="SpawnPoints" unique_id=233421254 instance=ExtResource("13_dvejp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 9)
+
+[node name="PiccioniSpawn" type="Node" parent="." unique_id=1923258568]
+
+[node name="HumanSpawnPoint" parent="PiccioniSpawn" unique_id=1213238900 instance=ExtResource("13_dvejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 8, 2)
+
+[node name="HumanSpawnPoint2" parent="PiccioniSpawn" unique_id=589172814 instance=ExtResource("13_dvejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5, -8)
+
+[node name="HumanSpawnPoint3" parent="PiccioniSpawn" unique_id=1590969977 instance=ExtResource("13_dvejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5, -9)
+
+[node name="HumanSpawnPoint4" parent="PiccioniSpawn" unique_id=1968214203 instance=ExtResource("13_dvejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 8, -12)

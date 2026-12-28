@@ -15,7 +15,7 @@ mouse_filter = 2
 script = ExtResource("1_rxt42")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=153426938]
-position = Vector2(1103.0001, 713)
+position = Vector2(1095, 642)
 scale = Vector2(0.3408203, 0.3408203)
 texture = ExtResource("2_l4hl7")
 

@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://b4ofh8vk1iy3b"]
 
-[ext_resource type="PackedScene" uid="uid://vpdahqnenvxl" path="res://Test/test_piccione.tscn" id="1_s41d2"]
+[ext_resource type="PackedScene" uid="uid://63w88x1wm4hb" path="res://SystemComponents/AmmoCount/ammo_count.tscn" id="1_t2u7g"]
 [ext_resource type="PackedScene" uid="uid://bx07otg2pj7yr" path="res://Characters/human.tscn" id="1_uhyyw"]
 [ext_resource type="PackedScene" uid="uid://dig0uisto40n7" path="res://Levels/Piazza_delle_Briciole.blend" id="2_wav5q"]
-[ext_resource type="PackedScene" uid="uid://u3wfqo28dy5i" path="res://Test/test_umano.tscn" id="4_xto7t"]
+[ext_resource type="PackedScene" uid="uid://mrysheka8ytd" path="res://Characters/piccione.tscn" id="3_xto7t"]
 [ext_resource type="PackedScene" uid="uid://c37l7atnmfals" path="res://Bullets/Pickup/Humans/pickup_palla.tscn" id="5_t80w2"]
 [ext_resource type="PackedScene" uid="uid://ckmo5i3ssiqqe" path="res://Bullets/Pickup/Humans/pickup_sasso.tscn" id="6_8a2b0"]
 [ext_resource type="PackedScene" uid="uid://bo355gyewoayg" path="res://Bullets/Pickup/Piccioni/pickup_schitto.tscn" id="7_8a2b0"]
 [ext_resource type="PackedScene" uid="uid://et250u5cakg3" path="res://SystemComponents/time_left.tscn" id="8_ecu0b"]
+[ext_resource type="PackedScene" uid="uid://vvneabnfb6de" path="res://Bullets/Pickup/player_input.tscn" id="10_vx8ih"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_top_color = Color(0.22196236, 0.47414327, 0.64709437, 1)
@@ -29,8 +30,18 @@ size = Vector3(41.541992, 1, 35.626953)
 
 [node name="Level" type="Node3D" unique_id=2022090037]
 
-[node name="Human" parent="." unique_id=972718 instance=ExtResource("1_uhyyw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 6)
+[node name="Player" type="Node" parent="." unique_id=911019748]
+
+[node name="AmmoCount" parent="Player" unique_id=1968557536 instance=ExtResource("1_t2u7g")]
+
+[node name="Piccione" parent="Player" unique_id=972718 node_paths=PackedStringArray("ammo_count", "input_cmd") instance=ExtResource("3_xto7t")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 7, -12)
+ammo_count = NodePath("../AmmoCount")
+input_cmd = NodePath("../PlayerInput")
+
+[node name="PlayerInput" parent="Player" unique_id=1104294780 instance=ExtResource("10_vx8ih")]
+
+[node name="TimeLeft" parent="." unique_id=1252418297 instance=ExtResource("8_ecu0b")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1589585512]
 environment = SubResource("Environment_0b4ue")
@@ -40,35 +51,7 @@ environment = SubResource("Environment_0b4ue")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=381042349]
 shape = SubResource("BoxShape3D_vonw3")
 
-[node name="test_piccioni" type="Node" parent="." unique_id=1454724692]
-
-[node name="TestPiccione" parent="test_piccioni" unique_id=2036464961 instance=ExtResource("1_s41d2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.672503, 6.1025124, 0)
-
-[node name="TestPiccione2" parent="test_piccioni" unique_id=2030752603 instance=ExtResource("1_s41d2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1397309, 6.1025124, 0)
-
-[node name="TestPiccione3" parent="test_piccioni" unique_id=1708303632 instance=ExtResource("1_s41d2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5896144, 6.1025124, 0)
-
-[node name="TestPiccione4" parent="test_piccioni" unique_id=1586174189 instance=ExtResource("1_s41d2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.510893, 6.1025124, 0)
-
 [node name="Piazza_delle_Briciole" parent="." unique_id=1304798902 instance=ExtResource("2_wav5q")]
-
-[node name="test_umani" type="Node" parent="." unique_id=1277375639]
-
-[node name="TestUmano" parent="test_umani" unique_id=2000700654 instance=ExtResource("4_xto7t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1215315, 6.783869)
-
-[node name="TestUmano2" parent="test_umani" unique_id=537785187 instance=ExtResource("4_xto7t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7846441, 1.1215315, 7.938242)
-
-[node name="TestUmano3" parent="test_umani" unique_id=1841381040 instance=ExtResource("4_xto7t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.122674, 1.1215315, 5.686426)
-
-[node name="TestUmano4" parent="test_umani" unique_id=2055921464 instance=ExtResource("4_xto7t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.122674, 1.1215315, 9.930773)
 
 [node name="PickupPalla" parent="." unique_id=1089536046 instance=ExtResource("5_t80w2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
@@ -79,4 +62,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 0)
 [node name="PickupSchitto" parent="." unique_id=446766925 instance=ExtResource("7_8a2b0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 8)
 
-[node name="TimeLeft" parent="." unique_id=1252418297 instance=ExtResource("8_ecu0b")]
+[node name="Piccioni" type="Node" parent="." unique_id=1172572974]
+
+[node name="Piccione" parent="Piccioni" unique_id=1566555648 instance=ExtResource("3_xto7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+
+[node name="Piccione2" parent="Piccioni" unique_id=1272427888 instance=ExtResource("3_xto7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4, -5)
+
+[node name="Piccione3" parent="Piccioni" unique_id=1292922556 instance=ExtResource("3_xto7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 8, 0)
+
+[node name="Piccione4" parent="Piccioni" unique_id=418125262 instance=ExtResource("3_xto7t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 7, 0)
+
+[node name="Umani" type="Node" parent="." unique_id=1499929838]
+
+[node name="Human" parent="Umani" unique_id=2088459178 instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 6)
+
+[node name="Human2" parent="Umani" unique_id=245281538 instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, 8)
+
+[node name="Human3" parent="Umani" unique_id=1955536008 instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 5)
+
+[node name="Human4" parent="Umani" unique_id=1866631922 instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, 4)

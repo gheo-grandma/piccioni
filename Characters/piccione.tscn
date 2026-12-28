@@ -11,26 +11,26 @@
 [ext_resource type="PackedScene" uid="uid://b6j0am6d2n32e" path="res://SystemComponents/HurtBox/hurt_box.tscn" id="8_tsril"]
 [ext_resource type="Resource" uid="uid://bw3ph2luaj4au" path="res://Bullets/Piccioni/Schitto/piccione_schitto_bullet.tres" id="9_haxf0"]
 [ext_resource type="Resource" uid="uid://70evmm01rq3c" path="res://Resources/Piccione_hurtbox.tres" id="9_tsril"]
-[ext_resource type="PackedScene" uid="uid://63w88x1wm4hb" path="res://SystemComponents/AmmoCount/ammo_count.tscn" id="10_ggbtc"]
-[ext_resource type="PackedScene" uid="uid://vvneabnfb6de" path="res://Bullets/Pickup/player_input.tscn" id="13_ahwbt"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rqmv5"]
 height = 1.2856445
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2pvf"]
+albedo_color = Color(0, 1, 1, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cojbr"]
+material = SubResource("StandardMaterial3D_k2pvf")
 radius = 0.33691406
 height = 1.2436523
 
-[node name="Piccione" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "ammo_count", "shoot", "weapon_manager", "input_cmd", "movement", "mouse_rot", "flight") groups=["piccioni_group"]]
+[node name="Piccione" type="CharacterBody3D" unique_id=972718 node_paths=PackedStringArray("hurtbox", "shoot", "weapon_manager", "movement", "mouse_rot", "flight") groups=["piccioni_group"]]
 collision_layer = 5
 collision_mask = 9
 script = ExtResource("1_grpmf")
 hurtbox = NodePath("HurtBox")
 active_bullet = ExtResource("6_wgi5j")
-ammo_count = NodePath("AmmoCount")
 shoot = NodePath("Shoot")
 weapon_manager = NodePath("WeaponManager")
-input_cmd = NodePath("PlayerInput")
 movement = NodePath("Movement")
 mouse_rot = NodePath("MouseRotation")
 flight = NodePath("Flight")
@@ -72,7 +72,3 @@ actor = NodePath("..")
 
 [node name="WeaponManager" parent="." unique_id=988605342 instance=ExtResource("8_1115y")]
 current_weapon = ExtResource("9_haxf0")
-
-[node name="AmmoCount" parent="." unique_id=1968557536 instance=ExtResource("10_ggbtc")]
-
-[node name="PlayerInput" parent="." unique_id=1104294780 instance=ExtResource("13_ahwbt")]

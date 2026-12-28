@@ -19,31 +19,34 @@ var can_shoot : bool = true
 
 func _ready():
 	hurtbox.was_hit.connect(_hit_me)
-	weapon_manager.changed_count.connect(ammo_count.update_count)
+	if ammo_count : 
+		weapon_manager.changed_count.connect(ammo_count.update_count)
 	
 	# inizializzo la UI, questo perché nil ready del root avviene dopo, quindi non c'è ancora il collegamento dei segnali
-	ammo_count.update_count(weapon_manager.ammo_count, weapon_manager.max_count)
+	if ammo_count:
+		ammo_count.update_count(weapon_manager.ammo_count, weapon_manager.max_count)
 
 
 func _physics_process(_delta):
-	var comand = input_cmd.read_commands()
-	if movement:
-		movement.apply_move(comand.move_dir, comand.run_held)
-		
-	if jump:
-		jump.apply_jump(comand.jump_pressed)
-		
-	if flight:
-		flight.apply_flight(comand.flight_axis)
-		
-	if shoot:
-		if comand.shoot_pressed:
-			shoot.apply_shoot()
-		
-	if mouse_rot:
-		mouse_rot.apply_look(comand.look_delta)
-		
-	move_and_slide()
+	if input_cmd:
+		var comand = input_cmd.read_commands()
+		if movement:
+			movement.apply_move(comand.move_dir, comand.run_held)
+			
+		if jump:
+			jump.apply_jump(comand.jump_pressed)
+			
+		if flight:
+			flight.apply_flight(comand.flight_axis)
+			
+		if shoot:
+			if comand.shoot_pressed:
+				shoot.apply_shoot()
+			
+		if mouse_rot:
+			mouse_rot.apply_look(comand.look_delta)
+			
+		move_and_slide()
 
 
 func _hit_me():

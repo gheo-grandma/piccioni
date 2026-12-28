@@ -11,9 +11,10 @@ var can_shoot : bool = true
 func _ready():
 	hurtbox.was_hit.connect(_hit_me)
 	weapon_manager.changed_count.connect(ammo_count.update_count)
-	#shoot.has_shot.connect(ammo_count._update_ammo_count)
-	#ammo_count.cannot_shoot.connect(_cant_shoot)
-	#ammo_count.can_shoot.connect(_can_shoot)
+	
+	# inizializzo la UI, questo perché nil ready del root avviene dopo, quindi non c'è ancora il collegamento dei segnali
+	ammo_count.update_count(weapon_manager.ammo_count, weapon_manager.max_count)
+
 
 func _physics_process(_delta):
 	move_and_slide()

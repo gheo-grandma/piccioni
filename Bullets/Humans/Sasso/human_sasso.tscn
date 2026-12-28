@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bki6feokuibfk"]
 
 [ext_resource type="Script" uid="uid://du4ym782ga8hi" path="res://Bullets/bullet_shared.gd" id="1_mugk1"]
-[ext_resource type="Resource" uid="uid://cqh2wqmcgx7wx" path="res://Bullets/Humans/Palla/human_palla_bullet.tres" id="2_ivy41"]
+[ext_resource type="Resource" uid="uid://ck1ew16x0bvpw" path="res://Bullets/Humans/Sasso/human_sasso_bullet.tres" id="2_40j6j"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6d47"]
 albedo_color = Color(0.44313726, 0.61960787, 0.34901962, 1)
@@ -17,7 +17,7 @@ collision_layer = 8
 collision_mask = 4
 gravity_scale = 0.0
 script = ExtResource("1_mugk1")
-bullet_data = ExtResource("2_ivy41")
+bullet_data = ExtResource("2_40j6j")
 
 [node name="BulletShape" type="MeshInstance3D" parent="." unique_id=740614837]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

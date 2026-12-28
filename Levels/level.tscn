@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://u3wfqo28dy5i" path="res://Test/test_umano.tscn" id="4_xto7t"]
 [ext_resource type="PackedScene" uid="uid://c37l7atnmfals" path="res://Bullets/Pickup/Humans/pickup_palla.tscn" id="5_t80w2"]
 [ext_resource type="PackedScene" uid="uid://ckmo5i3ssiqqe" path="res://Bullets/Pickup/Humans/pickup_sasso.tscn" id="6_8a2b0"]
+[ext_resource type="PackedScene" uid="uid://bo355gyewoayg" path="res://Bullets/Pickup/Piccioni/pickup_schitto.tscn" id="7_8a2b0"]
+[ext_resource type="PackedScene" uid="uid://et250u5cakg3" path="res://Bullets/Pickup/time_left.tscn" id="8_ecu0b"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vonw3"]
 sky_top_color = Color(0.22196236, 0.47414327, 0.64709437, 1)
@@ -27,8 +29,8 @@ size = Vector3(41.541992, 1, 35.626953)
 
 [node name="Level" type="Node3D" unique_id=2022090037]
 
-[node name="Human" parent="." unique_id=1964824595 instance=ExtResource("1_uhyyw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 10)
+[node name="Human" parent="." unique_id=972718 instance=ExtResource("1_uhyyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, 6)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1589585512]
 environment = SubResource("Environment_0b4ue")
@@ -71,5 +73,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.122674, 1.1215315, 9.930773
 [node name="PickupPalla" parent="." unique_id=1089536046 instance=ExtResource("5_t80w2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, 0)
 
-[node name="PickupSasso" parent="PickupPalla" unique_id=1681204025 instance=ExtResource("6_8a2b0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
+[node name="PickupSasso" parent="." unique_id=1681204025 instance=ExtResource("6_8a2b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 0)
+
+[node name="PickupSchitto" parent="." unique_id=446766925 instance=ExtResource("7_8a2b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 8)
+
+[node name="TimeLeft" parent="." unique_id=1252418297 instance=ExtResource("8_ecu0b")]

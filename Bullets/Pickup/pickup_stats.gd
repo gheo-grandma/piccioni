@@ -5,6 +5,7 @@ class_name PickupStats
 @export var name : String 
 @export var bullet_type : BulletsData
 @export var bullet_scene : PackedScene
+# aggiungi qui icona da mostrare sul display HUD
 
 @export_group("Collisions")
 @export_flags_3d_physics var pickup_layer

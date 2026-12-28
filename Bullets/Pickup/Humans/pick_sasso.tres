@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bki6feokuibfk" path="res://Bullets/Humans/Sasso/human_sasso.tscn" id="1_4foyn"]
 [ext_resource type="Resource" uid="uid://ck1ew16x0bvpw" path="res://Bullets/Humans/Sasso/human_sasso_bullet.tres" id="2_7757v"]
-[ext_resource type="Script" uid="uid://cr4hr0mv0debs" path="res://Bullets/Pickup/Piccioni/pickup_stats.gd" id="3_qykha"]
+[ext_resource type="Script" uid="uid://cr4hr0mv0debs" path="res://Bullets/Pickup/pickup_stats.gd" id="3_qykha"]
 
 [resource]
 script = ExtResource("3_qykha")

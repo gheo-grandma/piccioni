@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="BulletsData" format=3 uid="uid://ck1ew16x0bvpw"]
 
-[ext_resource type="Script" uid="uid://c05xpd0ge3p8t" path="res://Resources/Bullets/bullets_res.gd" id="1_v6a6b"]
+[ext_resource type="Script" uid="uid://c05xpd0ge3p8t" path="res://Resources/Bullets/bullets_res.gd" id="1_pqdpc"]
 
 [resource]
-script = ExtResource("1_v6a6b")
-speed = 60.0
+script = ExtResource("1_pqdpc")
+speed = 50.0
 max_ammo = 3
 bullet_layer = 8
 bullet_mask = 4

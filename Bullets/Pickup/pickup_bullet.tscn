@@ -21,6 +21,7 @@ amplitude = 0.4
 speed = 0.005
 
 [node name="PicchiataRange" parent="." unique_id=688316703 node_paths=PackedStringArray("item") instance=ExtResource("4_cj44u")]
+visible = false
 item = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

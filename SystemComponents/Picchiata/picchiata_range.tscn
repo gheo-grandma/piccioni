@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://cgobl245chv0a" path="res://SystemComponents/Picchiata/picchiata_range.gd" id="1_bmrop"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jq2ir"]
-size = Vector3(16, 32, 19)
+size = Vector3(9, 13, 9)
 
 [node name="PicchiataRange" type="Area3D" unique_id=688316703]
 script = ExtResource("1_bmrop")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=942654176]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 0)
 shape = SubResource("BoxShape3D_jq2ir")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

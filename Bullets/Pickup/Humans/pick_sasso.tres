@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="PickupStats" format=3 uid="uid://bwld7il1duaq6"]
 
-[ext_resource type="Script" uid="uid://cr4hr0mv0debs" path="res://Bullets/Pickup/Piccioni/pickup_stats.gd" id="1_j8pr4"]
-[ext_resource type="Resource" uid="uid://ck1ew16x0bvpw" path="res://Bullets/Humans/Sasso/human_sasso_bullet.tres" id="1_xe26r"]
+[ext_resource type="PackedScene" uid="uid://bki6feokuibfk" path="res://Bullets/Humans/Sasso/human_sasso.tscn" id="1_4foyn"]
+[ext_resource type="Resource" uid="uid://ck1ew16x0bvpw" path="res://Bullets/Humans/Sasso/human_sasso_bullet.tres" id="2_7757v"]
+[ext_resource type="Script" uid="uid://cr4hr0mv0debs" path="res://Bullets/Pickup/Piccioni/pickup_stats.gd" id="3_qykha"]
 
 [resource]
-script = ExtResource("1_j8pr4")
-name = "Sassdo"
-bullet_type = ExtResource("1_xe26r")
+script = ExtResource("3_qykha")
+name = "Sasso"
+bullet_type = ExtResource("2_7757v")
+bullet_scene = ExtResource("1_4foyn")
 pickup_layer = 2
 group = "humans_group"
 metadata/_custom_type_script = "uid://cr4hr0mv0debs"

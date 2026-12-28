@@ -15,5 +15,7 @@ func _ready():
 func _on_body_entered(body):
 	if body.is_in_group(my_group):
 		queue_free()
-		if body.has_method("_picked_up_bullet"):
-			body._picked_up_bullet(pickup_data.bullet_type.max_ammo)
+		#if body.has_method("_picked_up_bullet"):
+		#	body._picked_up_bullet(pickup_data.bullet_type.max_ammo)
+	if body.has_method("_picked_up_weapon"):
+		body._picked_up_weapon(pickup_data)

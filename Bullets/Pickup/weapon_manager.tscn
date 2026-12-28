@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c8nkp1x20y08"]
+
+[ext_resource type="Script" uid="uid://dgjpaosys2hsu" path="res://Bullets/Pickup/weapon_manager.gd" id="1_2hgqc"]
+
+[node name="WeaponManager" type="Node" unique_id=988605342]
+script = ExtResource("1_2hgqc")

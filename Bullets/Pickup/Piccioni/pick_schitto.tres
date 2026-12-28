@@ -1,12 +1,14 @@
 [gd_resource type="Resource" script_class="PickupStats" format=3 uid="uid://4f7tdqk1yiwe"]
 
-[ext_resource type="Resource" uid="uid://bw3ph2luaj4au" path="res://Bullets/Piccioni/Schitto/piccione_schitto_bullet.tres" id="1_j3012"]
-[ext_resource type="Script" uid="uid://cr4hr0mv0debs" path="res://Bullets/Pickup/Piccioni/pickup_stats.gd" id="1_nn1db"]
+[ext_resource type="PackedScene" uid="uid://dviu5s7fhta5j" path="res://Bullets/Piccioni/Schitto/schitto_base.tscn" id="1_6iy1k"]
+[ext_resource type="Resource" uid="uid://bw3ph2luaj4au" path="res://Bullets/Piccioni/Schitto/piccione_schitto_bullet.tres" id="2_77wf1"]
+[ext_resource type="Script" uid="uid://cr4hr0mv0debs" path="res://Bullets/Pickup/Piccioni/pickup_stats.gd" id="3_mxvtq"]
 
 [resource]
-script = ExtResource("1_nn1db")
+script = ExtResource("3_mxvtq")
 name = "Schitto"
-bullet_type = ExtResource("1_j3012")
+bullet_type = ExtResource("2_77wf1")
+bullet_scene = ExtResource("1_6iy1k")
 pickup_layer = 4
 group = "piccioni_group"
 metadata/_custom_type_script = "uid://cr4hr0mv0debs"

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cua2gi0qhp3m7"]
 
 [ext_resource type="Texture2D" uid="uid://cd4unst7pftm2" path="res://texture/aim.png" id="1_cqfal"]
+[ext_resource type="Script" uid="uid://dvdu3fh0oub36" path="res://Characters/aim.gd" id="1_oq13j"]
 
 [node name="Aim" type="Control" unique_id=88189644]
 layout_mode = 3
@@ -11,6 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 22
 size_flags_vertical = 22
+script = ExtResource("1_oq13j")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1548560948]
 layout_mode = 1

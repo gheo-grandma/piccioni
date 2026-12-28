@@ -1,3 +1,4 @@
+@icon("uid://6pm8hgf2evo1")
 class_name MoveComponent
 extends Node
 
